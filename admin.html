@@ -15,7 +15,7 @@
       --success: #00aa5b;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -52,16 +52,8 @@
       align-items: center;
     }
 
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: #d1d5db;
-      margin-top: 2px;
-    }
+    .brand-title { font-size: 15px; font-weight: 800; }
+    .brand-sub { font-size: 11px; color: #d1d5db; margin-top: 2px; }
 
     .store-link {
       color: #fff;
@@ -74,9 +66,7 @@
       border-radius: 999px;
     }
 
-    .page {
-      padding: 12px;
-    }
+    .page { padding: 12px; }
 
     .card-box {
       background: #fff;
@@ -86,17 +76,13 @@
       border: 1px solid var(--border);
     }
 
-    .form-group {
-      margin-bottom: 10px;
-    }
-
+    .form-group { margin-bottom: 10px; }
     .form-group label {
       display: block;
       font-size: 12px;
       font-weight: 600;
       margin-bottom: 4px;
     }
-
     .form-group input,
     .form-group select,
     .form-group textarea {
@@ -306,7 +292,7 @@
           <input type="hidden" id="editProductId" />
           <div class="form-group">
             <label>Nama Produk</label>
-            <input id="pName" type="text" placeholder="Contoh: Charger Fast Charging 25W" />
+            <input id="pName" type="text" placeholder="Contoh: ESD Anti Blue 10D (Plus Pack)" />
           </div>
           <div class="form-group">
             <label>Kategori</label>
@@ -315,25 +301,25 @@
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             <div class="form-group">
               <label>Harga Modal (Rp)</label>
-              <input id="pCost" type="number" placeholder="25000" />
+              <input id="pCost" type="number" placeholder="0" />
             </div>
             <div class="form-group">
               <label>Harga Jual (Rp)</label>
-              <input id="pPrice" type="number" placeholder="35000" />
+              <input id="pPrice" type="number" placeholder="3800" />
             </div>
           </div>
           <div class="form-group">
             <label>Stok Barang</label>
-            <input id="pStock" type="number" placeholder="20" />
+            <input id="pStock" type="number" placeholder="100" />
           </div>
           <div class="form-group">
-            <label>Foto Produk (Pilih langsung dari Galeri / Kamera)</label>
+            <label>Foto Produk (Galeri / Kamera atau Path GitHub)</label>
             <div class="img-picker-box">
               <img id="pImgPreview" class="img-preview-thumb" src="" alt="Preview" />
               <div style="flex:1; display:flex; flex-direction:column; gap:6px;">
                 <input id="pImgFile" type="file" accept="image/*" onchange="handleProductImageUpload(event)" style="padding:5px; font-size:11.5px; background:#fff;" />
                 <div style="display:flex; gap:6px; align-items:center;">
-                  <input id="pImg" type="text" placeholder="Atau tempel URL foto (opsional)" oninput="syncPreviewFromUrl()" style="padding:6px 8px; font-size:11.5px;" />
+                  <input id="pImg" type="text" placeholder="Contoh: assets/antigores/esd-anti-blue-10d.jpg" oninput="syncPreviewFromUrl()" style="padding:6px 8px; font-size:11.5px;" />
                   <button type="button" class="btn-secondary" onclick="clearProductImage()" style="padding:6px 8px; font-size:11px;">Hapus</button>
                 </div>
               </div>
@@ -341,7 +327,7 @@
           </div>
           <div class="form-group">
             <label>Deskripsi Singkat</label>
-            <textarea id="pDesc" rows="2" placeholder="Kualitas, kompatibilitas, atau catatan produk"></textarea>
+            <textarea id="pDesc" rows="2" placeholder="Kualitas, ukuran, atau catatan promo"></textarea>
           </div>
           <div style="display: flex; gap: 8px;">
             <button class="btn-primary" onclick="saveProduct()">Simpan Produk</button>
@@ -350,7 +336,10 @@
         </div>
 
         <div class="card-box">
-          <h4 style="margin-bottom: 10px;">📋 Daftar Stok &amp; Harga Produk</h4>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+            <h4>📋 Daftar Stok &amp; Harga Produk</h4>
+            <button type="button" class="btn-secondary" onclick="mergeSparepartCatalog()">+ Muat Katalog Lengkap</button>
+          </div>
           <div id="adminProductList"></div>
         </div>
       </div>
@@ -372,22 +361,10 @@
           <p style="font-size: 11.5px; color: var(--muted); margin-bottom: 10px;">
             Ongkir saat ini dikonfirmasi langsung oleh CS Order setelah cek alamat &amp; pesanan pembeli.
           </p>
-          <div class="form-group">
-            <label>Nama Toko</label>
-            <input id="cfgStoreName" type="text" />
-          </div>
-          <div class="form-group">
-            <label>Tagline / Subjudul Toko</label>
-            <input id="cfgStoreTagline" type="text" />
-          </div>
-          <div class="form-group">
-            <label>No. WhatsApp CS Order (format 628xxx)</label>
-            <input id="cfgWaNumber" type="tel" />
-          </div>
-          <div class="form-group">
-            <label>Info Rekening / QRIS Transfer</label>
-            <textarea id="cfgBankInfo" rows="2"></textarea>
-          </div>
+          <div class="form-group"><label>Nama Toko</label><input id="cfgStoreName" type="text" /></div>
+          <div class="form-group"><label>Tagline / Subjudul Toko</label><input id="cfgStoreTagline" type="text" /></div>
+          <div class="form-group"><label>No. WhatsApp CS Order (format 628xxx)</label><input id="cfgWaNumber" type="tel" /></div>
+          <div class="form-group"><label>Info Rekening / QRIS Transfer</label><textarea id="cfgBankInfo" rows="2"></textarea></div>
           <div class="form-group">
             <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
               <input id="cfgAutoRedirectWa" type="checkbox" style="width:auto;" />
@@ -395,27 +372,12 @@
             </label>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <div class="form-group">
-              <label>Warna Tema Utama</label>
-              <input id="cfgThemeColor" type="color" style="height: 38px; padding: 2px;" />
-            </div>
-            <div class="form-group">
-              <label>Ganti PIN Admin</label>
-              <input id="cfgAdminPin" type="text" />
-            </div>
+            <div class="form-group"><label>Warna Tema Utama</label><input id="cfgThemeColor" type="color" style="height: 38px; padding: 2px;" /></div>
+            <div class="form-group"><label>Ganti PIN Admin</label><input id="cfgAdminPin" type="text" /></div>
           </div>
-          <div class="form-group">
-            <label>Label Promo Banner</label>
-            <input id="cfgBannerTag" type="text" />
-          </div>
-          <div class="form-group">
-            <label>Judul Banner</label>
-            <input id="cfgBannerTitle" type="text" />
-          </div>
-          <div class="form-group">
-            <label>Deskripsi Banner</label>
-            <input id="cfgBannerDesc" type="text" />
-          </div>
+          <div class="form-group"><label>Label Promo Banner</label><input id="cfgBannerTag" type="text" /></div>
+          <div class="form-group"><label>Judul Banner</label><input id="cfgBannerTitle" type="text" /></div>
+          <div class="form-group"><label>Deskripsi Banner</label><input id="cfgBannerDesc" type="text" /></div>
           <button class="btn-primary" onclick="saveStoreSettings()">Simpan Pengaturan Toko</button>
         </div>
 
@@ -430,18 +392,13 @@
       </div>
 
       <div id="adminTab-pesanan" class="admin-section">
-        <div class="card-box">
-          <h4 style="margin-bottom: 10px;">📦 Kelola Pesanan Masuk</h4>
-          <div id="adminOrderList"></div>
-        </div>
+        <div class="card-box"><h4 style="margin-bottom: 10px;">📦 Kelola Pesanan Masuk</h4><div id="adminOrderList"></div></div>
       </div>
 
       <div id="adminTab-chatcs" class="admin-section">
         <div class="card-box">
           <h4 style="margin-bottom: 4px;">💬 Inbox Messenger Per Akun Customer</h4>
-          <p style="font-size: 11.5px; color: var(--muted); margin-bottom: 8px;">
-            Pilih 1 akun customer untuk membuka ruang chat pribadinya dan mengirim balasan.
-          </p>
+          <p style="font-size: 11.5px; color: var(--muted); margin-bottom: 8px;">Pilih 1 akun customer untuk membuka ruang chat pribadinya dan mengirim balasan.</p>
           <div class="admin-thread-list" id="adminThreadTabs"></div>
           <div style="font-size:11.5px; font-weight:700; margin-bottom:6px; color:var(--primary);" id="adminActiveThreadLabel">Ruang Chat: -</div>
           <div id="adminChatMessages" style="max-height: 260px; overflow-y: auto; background: #f9fafb; border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 10px;"></div>
@@ -491,8 +448,12 @@
     bannerTitle: "Belanja Fisik Makin Praktis",
     bannerDesc: "Masukkan ke keranjang, lalu konfirmasi pesanan & ongkir ke CS.",
     categories: [
-      "Charger & Kabel",
+      "Anti Gores HP",
+      "Anti Gores Tablet",
+      "Fleksibel",
       "LCD & Sparepart",
+      "Keypad",
+      "Charger & Kabel",
       "Aksesoris & Tempered",
       "Audio & Baterai"
     ],
@@ -503,47 +464,401 @@
     ]
   };
 
+  // Katalog Anti Gores dari 488114.jpg, 488118.jpg, dan 488191.jpg
+  const ANTI_GORES_CATALOG = [
+    { id: "ag-8a", name: "ESD Anti Blue 10D (Non Pack)", category: "Anti Gores HP", cost: 0, price: 3600, stock: 100, img: "assets/antigores/esd-anti-blue-10d.jpg", desc: "Item #8 • Katalog Anti Gores (Non Pack)" },
+    { id: "ag-8b", name: "ESD Anti Blue 10D (Plus Pack)", category: "Anti Gores HP", cost: 0, price: 3800, stock: 100, img: "assets/antigores/esd-anti-blue-10d.jpg", desc: "Item #8 • Katalog Anti Gores (Plus Pack)" },
+    { id: "ag-9", name: "ESD Matte Ceramic Spy (Best Seller)", category: "Anti Gores HP", cost: 0, price: 2850, stock: 150, img: "assets/antigores/esd-matte-ceramic-spy.jpg", desc: "Item #9 • Best Seller • Anti intip & matte" },
+    { id: "ag-10", name: "Ceramic Blue", category: "Anti Gores HP", cost: 0, price: 2650, stock: 100, img: "assets/antigores/ceramic-blue.jpg", desc: "Item #10 • Katalog Anti Gores" },
+    { id: "ag-11", name: "Ceramic Matte / Clear", category: "Anti Gores HP", cost: 0, price: 1800, stock: 200, img: "assets/antigores/ceramic-matte-clear.jpg", desc: "Item #11 • Pilihan Matte atau Clear" },
+    { id: "ag-12", name: "Superfit Gen Ke-1", category: "Anti Gores HP", cost: 0, price: 4900, stock: 80, img: "assets/antigores/superfit-gen-1.jpg", desc: "Item #12 • Katalog Anti Gores" },
+    { id: "ag-13", name: "Superfit Gen Ke-2", category: "Anti Gores HP", cost: 0, price: 6500, stock: 80, img: "assets/antigores/superfit-gen-2.jpg", desc: "Item #13 • Katalog Anti Gores" },
+    { id: "ag-14a", name: "ESD Super High Clear (Promo 500 Pcs Free Rak)", category: "Anti Gores HP", cost: 0, price: 5800, stock: 500, img: "assets/antigores/esd-super-high-clear.jpg", desc: "Item #14 • Promo belanja 500 pcs free rak" },
+    { id: "ag-14b", name: "ESD Super High Spy (Promo 500 Pcs Free Rak)", category: "Anti Gores HP", cost: 0, price: 6950, stock: 500, img: "assets/antigores/esd-super-high-spy.jpg", desc: "Item #14 • Promo belanja 500 pcs free rak" },
+
+    { id: "tab-1a", name: "TG Tab Kaca Middle Non Oval (6.8 - 9 inch)", category: "Anti Gores Tablet", cost: 0, price: 7500, stock: 50, img: "assets/antigores/tg-tab-middle-non-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 6.8 - 9 inch" },
+    { id: "tab-1b", name: "TG Tab Kaca Middle Non Oval (9.7 - 11 inch)", category: "Anti Gores Tablet", cost: 0, price: 9250, stock: 50, img: "assets/antigores/tg-tab-middle-non-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 9.7 - 11 inch" },
+    { id: "tab-1c", name: "TG Tab Kaca Middle Non Oval (11.5 - 13 inch)", category: "Anti Gores Tablet", cost: 0, price: 14500, stock: 40, img: "assets/antigores/tg-tab-middle-non-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 11.5 - 13 inch" },
+    { id: "tab-1d", name: "TG Tab Kaca Middle Non Oval (13.2 - 14.8 inch)", category: "Anti Gores Tablet", cost: 0, price: 19500, stock: 30, img: "assets/antigores/tg-tab-middle-non-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 13.2 - 14.8 inch" },
+
+    { id: "tab-2a", name: "TG Tab Kaca High Oval (6.8 - 9 inch)", category: "Anti Gores Tablet", cost: 0, price: 10500, stock: 40, img: "assets/antigores/tg-tab-high-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 6.8 - 9 inch" },
+    { id: "tab-2b", name: "TG Tab Kaca High Oval (9.7 - 11 inch)", category: "Anti Gores Tablet", cost: 0, price: 12750, stock: 40, img: "assets/antigores/tg-tab-high-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 9.7 - 11 inch" },
+    { id: "tab-2c", name: "TG Tab Kaca High Oval (11.5 - 13 inch)", category: "Anti Gores Tablet", cost: 0, price: 18500, stock: 30, img: "assets/antigores/tg-tab-high-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 11.5 - 13 inch" },
+    { id: "tab-2d", name: "TG Tab Kaca High Oval (13.2 - 14.8 inch)", category: "Anti Gores Tablet", cost: 0, price: 20500, stock: 25, img: "assets/antigores/tg-tab-high-oval.jpg", desc: "Promo 500 pcs free rak • Ukuran 13.2 - 14.8 inch" },
+
+    { id: "tab-3a", name: "Tab Ceramic Matte (6.8 - 9 inch)", category: "Anti Gores Tablet", cost: 0, price: 8000, stock: 50, img: "assets/antigores/tab-ceramic-matte.jpg", desc: "Promo 500 pcs free rak • Ukuran 6.8 - 9 inch" },
+    { id: "tab-3b", name: "Tab Ceramic Matte (9.7 - 11 inch)", category: "Anti Gores Tablet", cost: 0, price: 10500, stock: 50, img: "assets/antigores/tab-ceramic-matte.jpg", desc: "Promo 500 pcs free rak • Ukuran 9.7 - 11 inch" },
+    { id: "tab-3c", name: "Tab Ceramic Matte (11.5 - 13 inch)", category: "Anti Gores Tablet", cost: 0, price: 15000, stock: 35, img: "assets/antigores/tab-ceramic-matte.jpg", desc: "Promo 500 pcs free rak • Ukuran 11.5 - 13 inch" },
+    { id: "tab-3d", name: "Tab Ceramic Matte (13.2 - 14.8 inch)", category: "Anti Gores Tablet", cost: 0, price: 21500, stock: 25, img: "assets/antigores/tab-ceramic-matte.jpg", desc: "Promo 500 pcs free rak • Ukuran 13.2 - 14.8 inch" },
+
+    { id: "tab-4a", name: "Tab Paperlike (6.8 - 9 inch)", category: "Anti Gores Tablet", cost: 0, price: 7000, stock: 50, img: "assets/antigores/tab-paperlike.jpg", desc: "Promo 500 pcs free rak • Ukuran 6.8 - 9 inch" },
+    { id: "tab-4b", name: "Tab Paperlike (9.7 - 11 inch)", category: "Anti Gores Tablet", cost: 0, price: 8250, stock: 50, img: "assets/antigores/tab-paperlike.jpg", desc: "Promo 500 pcs free rak • Ukuran 9.7 - 11 inch" },
+    { id: "tab-4c", name: "Tab Paperlike (11.5 - 13 inch)", category: "Anti Gores Tablet", cost: 0, price: 11750, stock: 35, img: "assets/antigores/tab-paperlike.jpg", desc: "Promo 500 pcs free rak • Ukuran 11.5 - 13 inch" },
+    { id: "tab-4d", name: "Tab Paperlike (13.2 - 14.8 inch)", category: "Anti Gores Tablet", cost: 0, price: 13500, stock: 25, img: "assets/antigores/tab-paperlike.jpg", desc: "Promo 500 pcs free rak • Ukuran 13.2 - 14.8 inch" }
+  ];
+
+  const FLEKSIBEL_CATALOG = [
+    { id: "flx-01", name: "Flex On/Off OPPO A11X / A5 2020 / A9 2020 (OG Super)", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Kualitas OG Super • Sparepart Fleksibel" },
+    { id: "flx-02", name: "Flex On/Off OPPO A11X / A5 2020 / A9 2020", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-03", name: "Flex On/Off OPPO A16 / A54 4G / A55 4G", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-04", name: "Flex On/Off OPPO A1K / Realme C2 (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Kualitas OG Super • Sparepart Fleksibel" },
+    { id: "flx-05", name: "Flex On/Off OPPO A1K / Realme C2", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-06", name: "Flex On/Off OPPO A31 2020 / A8 (OG Super)", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Kualitas OG Super • Sparepart Fleksibel" },
+    { id: "flx-07", name: "Flex On/Off OPPO A31 2020 / A8", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-08", name: "Flex On/Off OPPO A32 / A33 2020 / A53 2020 (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Kualitas OG Super • Sparepart Fleksibel" },
+    { id: "flx-09", name: "Flex On/Off OPPO A32 / A33 2020 / A53 2020", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-10", name: "Flex On/Off OPPO A36 / A76 / A96 4G / K10 4G / Realme 9i", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-11", name: "Flex On/Off OPPO A3S (1803) / A5 (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Kualitas OG Super • Sparepart Fleksibel" },
+    { id: "flx-12", name: "Flex On/Off OPPO A3S (1803) / A5", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-13", name: "Flex On/Off OPPO A57 4G 2022 / A57 5G / A77 5G / A77S / Narzo 50 5G / Nord N20 SE / N300", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-14", name: "Flex On/Off OPPO A5S / A11K / A12 (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Kualitas OG Super • Sparepart Fleksibel" },
+    { id: "flx-15", name: "Flex On/Off OPPO A5S / A11K / A12", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-16", name: "Flex On/Off OPPO A7 / AX7", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-17", name: "Flex On/Off OPPO A71 2017 / CPH1801 / 2018", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-18", name: "Flex On/Off OPPO A74 4G / A95 4G / F19 / F19S / Reno 6 Lite", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-19", name: "Flex On/Off OPPO A83", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-20", name: "Flex On/Off OPPO A93 4G / F17 Pro / Reno 4F", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-21", name: "Flex On/Off OPPO A94 5G / Reno 5F", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-22", name: "Flex On/Off OPPO F7 / A3", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-23", name: "Flex On/Off OPPO F9 / F9 Pro / Realme 2 Pro / U1 / A7X (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Kualitas OG Super • Sparepart Fleksibel" },
+    { id: "flx-24", name: "Flex On/Off OPPO Realme 2 / Realme C1 / A3S (1853)", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-25", name: "Flex On/Off OPPO Realme 3 / 3i / 3S", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-26", name: "Flex On/Off OPPO Realme 5 Pro / Realme Q", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-27", name: "Flex On/Off OPPO Realme 5i / 6i / C3", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-28", name: "Flex On/Off OPPO Realme C31", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-29", name: "Flex On/Off OPPO Realme C35 / Narzo 50A Prime", category: "Fleksibel", cost: 2000, price: 4000, stock: 50, img: "assets/fleksibel/flex-onoff.jpg", desc: "Sparepart Fleksibel On/Off" },
+    { id: "flx-30", name: "Flex On/Off + Vol Infinix Hot 10S / X689 / Hot 11 / X662 / Spark 7 / KF6 / 7 Pro / KF7 / 7T / 8 / KG6 / 8i / 8T / Camon 18i", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-31", name: "Flex On/Off + Vol Infinix Hot 11S / X6812", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-32", name: "Flex On/Off + Vol Infinix Hot 9 Play / X680 / Hot 10 Play / X688 / X688C / X688B / Hot 11 Play", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-33", name: "Flex On/Off + Vol Infinix Hot 9 Play / X680 / Hot 10 Play / X688 / X688C / X688B / Hot 11 Play (OG Super)", category: "Fleksibel", cost: 6000, price: 8000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-34", name: "Flex On/Off + Vol Infinix Hot 9 / X655 / X655C / Note 7 Lite / X656", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-35", name: "Flex On/Off + Vol Infinix Note 11 / Note 12 / X663 / Note 12i 2022 / X677", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-36", name: "Flex On/Off + Vol Infinix Note 40 4G / X6853 / Note 40 Pro 4G / X6850 / Note 40S / X6850B / Camon 30S / CLA5", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-37", name: "Flex On/Off + Vol Infinix Note 40 4G / X6853 / Note 40 Pro 4G / X6850 / Note 40S / X6850B / Camon 30S / CLA5 (OG Super)", category: "Fleksibel", cost: 6000, price: 8000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-38", name: "Flex On/Off + Vol Infinix Smart 5 / X657 / X657C 2020 / Hot 10 Lite / X657B", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-39", name: "Flex On/Off + Vol Infinix Smart 6 / X6511 / X6511B / Smart 6 HD / X6512 / Hot 12i / X665B / 20i / X665C / X665E / Tecno Pop 5 LTE / BD4 / Pop 5 Pro / BD4J", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-40", name: "Flex On/Off + Vol Infinix Smart 8 / Smart 8 HD / X6525 (OG Super)", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-41", name: "Flex On/Off + Vol Infinix Smart 8 / Smart 8 HD / X6525", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-42", name: "Flex On/Off + Vol Itel A70 / A665L", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-43", name: "Flex On/Off + Vol OPPO A15 2020 / A15S / A16E / A16K / A35 2021", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-44", name: "Flex On/Off + Vol OPPO A17 / A17K", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-45", name: "Flex On/Off + Vol OPPO A18 4G / A38 4G", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-46", name: "Flex On/Off + Vol OPPO A58 4G", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-47", name: "Flex On/Off + Vol OPPO A6X 4G / A6X 5G / A6T 4G / A6T 5G / K14X 5G", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-48", name: "Flex On/Off + Vol OPPO Realme 10 4G / Realme 11 4G", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-49", name: "Flex On/Off + Vol OPPO Realme 7i / C17 2020", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-50", name: "Flex On/Off + Vol OPPO Realme C11 / C12 / C15 / C25 / C25S / Narzo 20 / 30A / 50A", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-51", name: "Flex On/Off + Vol OPPO Realme C20 / C21 / C11 2021 / Narzo 50i (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-52", name: "Flex On/Off + Vol OPPO Realme C21Y / C25Y (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-53", name: "Flex On/Off + Vol OPPO Realme C21Y / C25Y", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-54", name: "Flex On/Off + Vol OPPO Realme C71 / Note 70 / Note 80 / P4 Lite", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-55", name: "Flex On/Off + Vol OPPO Realme C85 4G", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-56", name: "Flex On/Off + Vol Samsung A02S / A025 / A025F / A03 / A035 / A035F (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-57", name: "Flex On/Off + Vol Samsung A02S / A025 / A025F / A03 / A035 / A035F", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-58", name: "Flex On/Off + Vol Samsung A03 Core / A032 / A032F", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-59", name: "Flex On/Off + Vol Samsung A10 / A105F / A10E / A20E / A202F / A40S / A407F / M10 / M105 / M20 / M205 / M30 / M305 / M40 / M405", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-60", name: "Flex On/Off + Vol Samsung A11 / A115 / M11 / M115", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-61", name: "Flex On/Off + Vol Samsung A20 / A30 / A30S / A40 / A50 / A50S / A60", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-62", name: "Flex On/Off + Vol Samsung A21S / A217", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-63", name: "Flex On/Off + Vol Samsung A51 2020 / A515 / A515F / A71 2020 / A715", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-64", name: "Flex On/Off + Vol Samsung Galaxy A06 4G / A065F", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-65", name: "Flex On/Off + Vol Samsung Galaxy A07 4G / A075F", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-66", name: "Flex On/Off + Vol Vivo V15 / S1 (China)", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-67", name: "Flex On/Off + Vol Vivo V9 / Y85 / Z1", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-68", name: "Flex On/Off + Vol Vivo Y03 / Y03T / Y18 4G / Y18E 4G / Y18i / Y18S 4G / Y18T 4G / Y28E 5G / Y28S 5G / T3 Lite 5G", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-69", name: "Flex On/Off + Vol Vivo Y11 / Y12 / Y12i / Y15 / Y17 2019 / Y3 (OG Super)", category: "Fleksibel", cost: 5000, price: 7000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-70", name: "Flex On/Off + Vol Vivo Y11 / Y12 / Y12i / Y15 / Y17 2019 / Y3", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-71", name: "Flex On/Off + Vol Vivo Y12S / Y20 2020 / Y20S", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-72", name: "Flex On/Off + Vol Vivo Y15S", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-73", name: "Flex On/Off + Vol Vivo Y16 2022 (OG Super)", category: "Fleksibel", cost: 6000, price: 8000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-74", name: "Flex On/Off + Vol Vivo Y16 2022", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-75", name: "Flex On/Off + Vol Vivo Y19 2019 / Y5S / U20", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-76", name: "Flex On/Off + Vol Vivo Y30 / Y50", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-77", name: "Flex On/Off + Vol Vivo Y71", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-78", name: "Flex On/Off + Vol Vivo Y81", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-79", name: "Flex On/Off + Vol Vivo Y83", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-80", name: "Flex On/Off + Vol Vivo Y91 / Y91C / Y91i / Y93 / Y93S / Y95 / Y90 / Y1S / U10", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-81", name: "Flex On/Off + Vol Xiaomi Pocophone M3 / Redmi 9T / 9 Power", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-82", name: "Flex On/Off + Vol Xiaomi Pocophone X3 / X3 NFC / X3 Pro", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-83", name: "Flex On/Off + Vol Xiaomi Redmi 10 / Redmi 10 Prime", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-84", name: "Flex On/Off + Vol Xiaomi Redmi 15 4G / 15 5G / Poco M7 4G / M7 Plus 5G", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-85", name: "Flex On/Off + Vol Xiaomi Redmi 8 / 8A / 8A Pro", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-86", name: "Flex On/Off + Vol Xiaomi Redmi 9 / 9 Prime / Poco M2", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-87", name: "Flex On/Off + Vol Xiaomi Redmi 9A / 9C / 10A / 10C / 10 Power / Poco C3 / C31 / C40", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-88", name: "Flex On/Off + Vol Xiaomi Redmi Note 10 4G / Note 10S / Poco M5S", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-89", name: "Flex On/Off + Vol Xiaomi Redmi Note 8 Pro", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-90", name: "Flex On/Off + Vol Xiaomi Redmi Note 9 Pro / Note 9S / Poco M2 Pro", category: "Fleksibel", cost: 3000, price: 5000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" },
+    { id: "flx-91", name: "Flex On/Off + Vol Xiaomi Redmi Note 9 / Redmi 10X 4G (OG Super)", category: "Fleksibel", cost: 6000, price: 8000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Kualitas OG Super • Fleksibel On/Off + Volume" },
+    { id: "flx-92", name: "Flex On/Off + Vol Xiaomi Redmi Note 9 / Redmi 10X 4G", category: "Fleksibel", cost: 4000, price: 6000, stock: 50, img: "assets/fleksibel/flex-onoff-vol.jpg", desc: "Sparepart Fleksibel On/Off + Volume" }
+  ];
+
+  const LCD_CATALOG = [
+    { id: "lcd-og-01", name: "LCD+TS Infinix (X6511/KG5/KG6K) Smart 6 / X6511 / X6511B / X6511E / X6511G / Itel A49-A661LRU / A58-A661W / A58 Pro-A661WP / S17-S661W / Spark 8-KG6K / Spark Go 2022 / KG5 / KG5H / Pop 5 LTE-BD4 / BD4A / BD4i / Pop 5 Pro-BD4J / BD4H Black (OG Super)", category: "LCD & Sparepart", cost: 101000, price: 111000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-02", name: "LCD+TS Infinix (X6515/X6512/KG5K) Hot 12 Pro / X668 / X668C / 12i / X665 / X665B / 20i / X665C / X665E / 30i / X669 / Smart 6 HD / X6512 / 7 / 7 HD / X6516 / 7 Plus / X6517 / Itel A05S-A663L / A06-A669W / A50-A667L / A50C-A669L / A60 / A60S / A662L / A70-A665L / A90-A6610L / P38-P661W / S18-S663L / P40-P662L / P55 5G-P661N / S23-S665L / Vision 3-S661L / S661LN / S661LP / Vision 5-S663LC / Tecno Spark Go 2023-BF7 / Spark 8C-KG5K / KG5J / KG5Q / 9-KG5P / 9T-KH6 / 10-KI5Q / 10C-KI5K / 10 5G-KI8 / Pop 6 Pro-BE8 / 7-BF6 / 7 Pro-BF7 / ZTE A34 / A54 / A35E / Benco V91 Black (OG Super)", category: "LCD & Sparepart", cost: 105000, price: 115000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-03", name: "LCD+TS Infinix (X6525/BG6M) Smart 8 / 8 HD / 8 Pro / X6525B / X6525D / 8 Plus / X6526 / 10 HD / Hot 40i / X6528 / X6528B / Spark 20 / KJ5 / KJ5N / KJ5S / 20C-BG7 / BG7N / Tecno Spark Go 2024-BG6 / BG6M / BG6S / Go 2025 / Pop 8-BG6i / BG6H / Itel A70S / A666L / P55-A666L / LN / P55T / P665L / P55 Plus-P663L / LN / P65C-P666L / RS4-S666LN / S24-S667LN / ZTE Blade A75 / V60 Smart / V60 Design-Z2350 / V60 Vita / Axon 60 Lite / Philips S6210 / S6310 / S7710 Black (OG Super)", category: "LCD & Sparepart", cost: 108000, price: 118000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-04", name: "LCD+TS Infinix (X657) Smart 5 / X657 / X657C 2020 / Hot 10 Lite / X657B / Tecno KE5 / Itel Vision 1 Pro / 1 Plus / 2S / L6501 / L6502 / Itel P36 / P36 Pro / P37 / S16 Black (OG Super)", category: "LCD & Sparepart", cost: 101000, price: 111000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-05", name: "LCD+TS Infinix (X680) Hot 9 Play / X680 / Smart 4 Plus / X680D Black (OG Super)", category: "LCD & Sparepart", cost: 110000, price: 120000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-06", name: "LCD+TS Infinix (X6812) Hot 11S / X6812 / Hot 11S NFC / X6812B / Hot 20S / X6827 / Zero 5G / X6815 / X6815B / Zero 5G 2023 / X6815C / X6815D / Spark 8 Pro-KG8 Black (OG Super)", category: "LCD & Sparepart", cost: 125000, price: 135000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-07", name: "LCD+TS Infinix (X6831) Hot 30 / X6831 / 30 5G / X6832 / 40 / X6836 / 40 Pro / X6837 / Note 30 / X6833B / Note 30 5G / X6711 / Note 40X / X6838 / Spark 10 Pro-KI7 / 20 Pro-KJ6 / KJ6S / 20 Pro 5G-KJ8 / Pova 5-LH7N / Pova 5 Pro-LH8N Black (OG Super)", category: "LCD & Sparepart", cost: 120000, price: 130000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-08", name: "LCD+TS Infinix (X688) Hot 10 Play / Hot 11 Play / X688 / X688C / X688B / Itel Vision 2 Plus / P37 Pro / Tecno Pova Neo-LE6 / Spark 7-KF7 Black (OG Super)", category: "LCD & Sparepart", cost: 109000, price: 119000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-09", name: "LCD+TS Infinix (X689) Hot 10S / Hot 10S NFC / X689B / X689D / X689F / Hot 10T / X689C / Smart 6 Plus / X6823 / X6823C / Tecno Spark 7P-KF7J / Vision 3 Plus-P682L / P38 Pro Black (OG Super)", category: "LCD & Sparepart", cost: 114000, price: 124000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-10", name: "LCD+TS OPPO (A11X) A11 / A5 2020 / A9 2020 / A31 2019 / 2020 / A8 / Realme C3 / C3i / 5 / 5i / 5S / 6i / Narzo 10A / Narzo 20A Black 6.5\" (OG Super)", category: "LCD & Sparepart", cost: 99000, price: 109000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.5 inci" },
+    { id: "lcd-og-11", name: "LCD+TS OPPO (A1K) Realme C2 Black 6\" (OG Super)", category: "LCD & Sparepart", cost: 102000, price: 112000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6 inci" },
+    { id: "lcd-og-12", name: "LCD+TS OPPO (A3S) A5 / AX5 / Realme 2 / Realme C1 Black 6.2\" (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.2 inci" },
+    { id: "lcd-og-13", name: "LCD+TS OPPO (A53/A54/A76/A36/8i) A32 / A33 2020 / A36 / A53 2020 / A53S 4G / A54 4G / A55 4G / A76 / A94 4G / A96 / Realme 7i / 8i / 9i / 9 5G / 9 Pro 5G / C17 / V25 / Q3S / Q3T / Q5 / Narzo 50 / K9S / K10 / V11S / OnePlus N100 / Nord CE2 Lite 5G Black (OG Super)", category: "LCD & Sparepart", cost: 117000, price: 127000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-14", name: "LCD+TS OPPO (A57/C11/A15/A16/C35) A15S / A16E / A16K / A16S / A17 / A17K / A18 4G / A38 4G / A54S / A55 5G / A56 5G / A57S / A58 5G / A58X 5G / A77S / A78 5G / Realme C15 Qualcomm / C12 / C15 / C25 / C25S / Narzo 20 / 30A / 50A / 50A Prime Black (OG Super)", category: "LCD & Sparepart", cost: 104000, price: 114000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-15", name: "LCD+TS OPPO (A5S) A7 / A12 / Realme 3 / 3i / A11K 2020 CPH2083 / CPH2071 Black 6.2\" (OG Super)", category: "LCD & Sparepart", cost: 101000, price: 111000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.2 inci" },
+    { id: "lcd-og-16", name: "LCD+TS OPPO (A60/C55/C75/C67 4G/5G) A1 / A1S / A2 / A3 4G / A3 5G / A3 Pro 5G / A3X 4G / A3i 5G / A40 / A40M / A5 4G / A5 5G / A5X 4G / A5 Pro 4G / A5 Pro 5G / A5i 4G / A5i Pro 4G / A5i Pro 5G / A58 4G / A60 4G / A60 5G / A79 5G / A80 5G / A98 / F23 5G / K11X 5G / K12X 5G / K13X / Realme 11 5G / 11X 5G / 12 5G / 12X 5G / 13 5G / 14X 5G / C63 5G / C65 4G / 5G / C67 4G / 5G / C75 / C75X / P3X / V50 / V60 / V60 Pro / V60S / Narzo 60X 5G / N55 5G / N65 5G / 70X 5G / 80X 5G / 80 Lite 5G / Nord CE3 Lite 5G / N30 5G / N30 SE 5G Black (OG Super)", category: "LCD & Sparepart", cost: 119000, price: 129000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-17", name: "LCD+TS OPPO (A92/A52/A72/A74 5G/A93 5G) A52 4G / A53 5G / A54 5G / A72 4G / A72 5G / A73 5G / A74 5G / A92 4G / A93 5G / K7X / Realme 7 5G / V5 / Q2 / Q3 / Narzo 30 Pro / Nord N200 Black (OG Super)", category: "LCD & Sparepart", cost: 118000, price: 128000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-18", name: "LCD+TS OPPO (C11/A16/A53S 5G) A15 / A15S / A16E / A16K / A16S / A35 / A54S / A55 5G / A56 5G / Realme C15 Qualcomm / C12 / C15 / C25 / C25S / Narzo 20 / 30A / 50A / Q2i 5G / V3 5G Black 6.5\" (OG Super)", category: "LCD & Sparepart", cost: 101000, price: 111000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.5 inci" },
+    { id: "lcd-og-19", name: "LCD+TS OPPO (F7) A3 Black (OG Super)", category: "LCD & Sparepart", cost: 108000, price: 118000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-20", name: "LCD+TS OPPO (F9) F9 Pro / Realme 2 Pro / U1 Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-21", name: "LCD+TS OPPO (Realme C53) C51 / C51S / C53 / N53 / Note 50 Black (OG Super)", category: "LCD & Sparepart", cost: 106000, price: 116000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-22", name: "LCD+TS OPPO (Reno 4 SE) A74 4G / A94 4G / A94 5G / A95 4G / F19S / F19 Pro / Reno 4 SE / 5F / 5Z / 7Z 5G / 8Z 5G / Realme 7 Pro / 8 / 8 Pro / X7 Black (OG Super)", category: "LCD & Sparepart", cost: 111000, price: 121000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-23", name: "LCD+TS OPPO A78 4G / Reno 7 4G (CPH2363) / 5G / Reno 8 4G / 5G / Reno 8T 4G / Realme 9 4G / Realme 9 Pro Plus / Realme 10 4G / Realme 11 4G Black (OG Super)", category: "LCD & Sparepart", cost: 124000, price: 134000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-24", name: "LCD+TS OPPO Realme (C20) C20 / C21 / C11 2021 / Narzo 50i Black 6.5\" (OG Super)", category: "LCD & Sparepart", cost: 104000, price: 114000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.5 inci" },
+    { id: "lcd-og-25", name: "LCD+TS OPPO Realme (C30) C30 / C30S / C33 / C33 2023 / Narzo 50i Prime Black (OG Super)", category: "LCD & Sparepart", cost: 108000, price: 118000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-26", name: "LCD+TS OPPO Realme (C63 4G) C63 4G (RMX3939) / N63 / C61 / N61 / Note 60 / Note 60X Black (OG Super)", category: "LCD & Sparepart", cost: 106000, price: 116000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-27", name: "LCD+TS OPPO Realme (Note 70) Note 70 / Note 70T / Note 80 / Narzo Note 80 Lite 4G Black (OG Super)", category: "LCD & Sparepart", cost: 127000, price: 137000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-28", name: "LCD+TS OPPO Realme C21Y / C25Y Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-29", name: "LCD+TS OPPO Realme C31 Black 6.5\" (OG Super)", category: "LCD & Sparepart", cost: 109000, price: 119000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.5 inci" },
+    { id: "lcd-og-30", name: "LCD+TS Samsung (A02/A04S) A02 / A022F / A04S / A047F / A12 / A125F / A127F / A13 5G / A136B / A32 5G / A326B / M02 / M022F / M12 / M127F / M13 / M136B / M32 5G / M326B / F12 / F127 Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-31", name: "LCD+TS Samsung Galaxy (A02S) A02S / A025F / A03 / A035F / A03S / A037F / A04E / A042F / M02S / M025F / M04 / M045F / F02S / E025 / F04 / E045F Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-32", name: "LCD+TS Samsung Galaxy (A05) A055F Black (OG Super)", category: "LCD & Sparepart", cost: 107000, price: 117000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-33", name: "LCD+TS Samsung Galaxy (A06 4G) A065F Black (OG Super)", category: "LCD & Sparepart", cost: 111000, price: 121000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-34", name: "LCD+TS Samsung Galaxy (A07 4G) A075F / F07 / E075F / M07 / M075F Black (OG Super)", category: "LCD & Sparepart", cost: 134000, price: 144000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-35", name: "LCD+TS Samsung Galaxy (A10S) A107 / A107F Black 6.2\" (OG Super)", category: "LCD & Sparepart", cost: 102000, price: 112000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.2 inci" },
+    { id: "lcd-og-36", name: "LCD+TS Samsung Galaxy (A15) A15 4G / A155F / A15 5G / A156E / M15 5G / M156B Black (OG Super)", category: "LCD & Sparepart", cost: 130000, price: 140000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-37", name: "LCD+TS Samsung Galaxy (A22 4G/A32 4G) A22 4G / A225F / A32 4G / A325F / M22 4G / M225F / M32 4G / M325F Black (OG Super)", category: "LCD & Sparepart", cost: 127000, price: 137000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-38", name: "LCD+TS Samsung Galaxy (A23 4G/A13 4G/M336) A235F / A23 5G / A236B / M23 5G / M236B / M33 5G / M336B / F23 / A13 4G / A135F Black (OG Super)", category: "LCD & Sparepart", cost: 113000, price: 123000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-39", name: "LCD+TS Vivo (V20/V20 SE) V20 / V20 2021 / V20 SE / V21 4G / V21E 4G / V21E 5G / V23E 4G / V23E 5G / Y73S 5G / Y75 / Y71T / X50E / S7E 5G / S10E / S6 / T1 4G G1 Black (OG Super)", category: "LCD & Sparepart", cost: 120000, price: 130000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-40", name: "LCD+TS Vivo (Y02) Y02T / Y02A / Y11 2023 Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-41", name: "LCD+TS Vivo (Y03) Y03 / Y03T / Y18 / Y18i / Y18E / Y18S / Y28S 5G / Y28E 5G / T3 Lite 5G / Z9 Lite 5G Black (OG Super)", category: "LCD & Sparepart", cost: 103000, price: 113000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-42", name: "LCD+TS Vivo (Y04/Y05) Y04 / Y04S / Y05 4G / Y05E / Y11 5G / Y11D / Y19 5G / Y19S 5G / Y19S GT 5G / Y19E / Y21 5G / Y29S 5G / Y29T 5G / Y50 5G / T4 Lite 5G / Z10 Lite 5G Black (OG Super)", category: "LCD & Sparepart", cost: 122000, price: 132000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-43", name: "LCD+TS Vivo (Y19) Y19 / Y5S / U20 / U3 / Z5i Black (OG Super)", category: "LCD & Sparepart", cost: 105000, price: 115000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-44", name: "LCD+TS Vivo (Y20/Y21/Y22/Y33S/Y35/Y52S) Y01 / Y01A / Y02S / Y12A / Y12S / Y15A / Y15C / Y15S / Y16 / Y17S / Y20A / Y20i / Y20S / Y20T / Y21A / Y21S / Y21T / Y22S / Y51 / Y51A / Y53S 5G / Y56 5G / Y72 5G / Y75 5G / Y76 5G / T1 5G Black (OG Super)", category: "LCD & Sparepart", cost: 104000, price: 114000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-45", name: "LCD+TS Vivo (Y3) Y17 / Y3 / Y12 / Y15 / Y12i / Y11 Black (OG Super)", category: "LCD & Sparepart", cost: 104000, price: 114000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-46", name: "LCD+TS Vivo (Y7S) S1 / S1 Pro / Y7S / Y9S / Z5 / iQOO Neo Black (OG Super)", category: "LCD & Sparepart", cost: 135000, price: 145000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-47", name: "LCD+TS Vivo (Y83) Y83 / Y83S / Y83 Pro / Y81 / Y81i / 1802 / 1808 Black 6.2\" (OG Super)", category: "LCD & Sparepart", cost: 100000, price: 110000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.2 inci" },
+    { id: "lcd-og-48", name: "LCD+TS Vivo (Y93) Y90 / Y91 / Y91C / Y91i / Y93 / Y93S / Y95 / Y1S / U1 Black 6.2\" (OG Super)", category: "LCD & Sparepart", cost: 100000, price: 110000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.2 inci" },
+    { id: "lcd-og-49", name: "LCD+TS Vivo V15 / 1819 Black (OG Super)", category: "LCD & Sparepart", cost: 112000, price: 122000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-50", name: "LCD+TS Vivo Y27 4G / 5G / Y27S / Y35 Plus / Y36 India Black (OG Super)", category: "LCD & Sparepart", cost: 118000, price: 128000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-51", name: "LCD+TS Vivo Y30 / Y30i / Y50 Black (OG Super)", category: "LCD & Sparepart", cost: 114000, price: 124000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-52", name: "LCD+TS Vivo Y36 4G / Y36 5G / Y77T / Y78 / Y78T / Z7X / Z7 / Z8 Black (OG Super)", category: "LCD & Sparepart", cost: 127000, price: 137000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-53", name: "LCD+TS Xiaomi (Redmi 9 Power) Redmi 9T / 9 Power / Note 9 4G / Poco M3 Black (OG Super)", category: "LCD & Sparepart", cost: 105000, price: 115000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-54", name: "LCD+TS Xiaomi (Redmi 9 Prime) Redmi 9 / Redmi 9 Prime / Poco M2 / HM9 Black (OG Super)", category: "LCD & Sparepart", cost: 106000, price: 116000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-55", name: "LCD+TS Xiaomi (Redmi 9A) Redmi 9C / Redmi 10A / Poco C3 / Poco C31 Black (OG Super)", category: "LCD & Sparepart", cost: 101000, price: 111000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-56", name: "LCD+TS Xiaomi Redmi (13C) 13C 4G / 5G / 13R / Poco C65 / M6 5G Black (OG Super)", category: "LCD & Sparepart", cost: 112000, price: 122000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-57", name: "LCD+TS Xiaomi Redmi (A1/A2) A1 / A1 Plus / A2 / A2 Plus / Poco C50 / C51 Black 6.52\" (OG Super)", category: "LCD & Sparepart", cost: 106000, price: 116000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Ukuran 6.52 inci" },
+    { id: "lcd-og-58", name: "LCD+TS Xiaomi Redmi (A5) A5 4G / Poco C71 Black (OG Super)", category: "LCD & Sparepart", cost: 115000, price: 125000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-59", name: "LCD+TS Xiaomi Redmi 10 / 10 2022 / 10 Prime / 10 Prime 2022 / Note 11 4G Black (OG Super)", category: "LCD & Sparepart", cost: 124000, price: 134000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-og-60", name: "LCD+TS Xiaomi Redmi 12 4G / 5G / Redmi 13 4G / 5G / Redmi 13X / Note 12R / Note 13R / Poco M6 4G / M6 Pro 5G / M6 Plus 5G Black (OG Super)", category: "LCD & Sparepart", cost: 125000, price: 135000, stock: 20, img: "assets/lcd/lcd-og-super.jpg", desc: "Kualitas OG Super • Warna Hitam" },
+    { id: "lcd-ss-01", name: "LCD+TS Infinix (X6515) Smart 7 / X6515 / 7 HD / X6516 / 7 Plus / X6517 / Hot 30i / X669 / Itel A60 / A60S-A662L / A70-A665L / A90-A6610L / P40-P662L / P55 5G-P661N / S23-S665L / Spark Go 2023-BF7 / 10-KI5Q / 5G-KI8 / 10C-KI5K / Blade A54 Black (S.Star)", category: "LCD & Sparepart", cost: 146000, price: 158500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-02", name: "LCD+TS iPhone 11 Black (S.Star Move IC)", category: "LCD & Sparepart", cost: 194000, price: 206500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star Move IC • Warna Hitam" },
+    { id: "lcd-ss-03", name: "LCD+TS iPhone 11 Pro Black (S.Star Move IC)", category: "LCD & Sparepart", cost: 212000, price: 224500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star Move IC • Warna Hitam" },
+    { id: "lcd-ss-04", name: "LCD+TS iPhone 11 Pro Max Black (S.Star Move IC)", category: "LCD & Sparepart", cost: 236000, price: 248500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star Move IC • Warna Hitam" },
+    { id: "lcd-ss-05", name: "LCD+TS iPhone X / 10 Black (S.Star)", category: "LCD & Sparepart", cost: 194000, price: 206500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-06", name: "LCD+TS iPhone XR Black (S.Star)", category: "LCD & Sparepart", cost: 194000, price: 206500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-07", name: "LCD+TS OPPO (A11X) A11 / A5 2020 / A9 2020 / A31 2019 / 2020 / A8 / Realme C3 / C3i / 5 / 5i / 5S / 6i / Narzo 10A / Narzo 20A Black (S.Star)", category: "LCD & Sparepart", cost: 135000, price: 147500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-08", name: "LCD+TS OPPO (A53/A54) A32 / A33 2020 / A53 2020 / A53S / A54 4G / A55 4G / Realme 7i / C17 / A11S Black (S.Star)", category: "LCD & Sparepart", cost: 146000, price: 158500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-09", name: "LCD+TS OPPO (A57/C11/A15/A16/C35) A15S / A16E / A16K / A16S / A17 / A17K / A18 4G / A38 4G / A54S / A55 5G / A56 5G / A57S / A58 5G / A58X 5G / A77S / A78 5G / Realme C15 Qualcomm / C12 / C15 / C25 / C25S / Narzo 20 / 30A / 50A / 50A Prime Black (S.Star)", category: "LCD & Sparepart", cost: 135000, price: 147500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-10", name: "LCD+TS OPPO (C11/A16/A53S 5G) A15 / A15S / A16E / A16K / A16S / A35 / A54S / A55S 5G / A56 5G / Realme C15 Qualcomm / C12 / C15 / C25 / C25S / Narzo 20 / Narzo 30A / 50A / Q2i 5G Black (S.Star)", category: "LCD & Sparepart", cost: 132000, price: 144500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-11", name: "LCD+TS OPPO (Realme C53) C51 / C51S / C53 / N53 / Note 50 Black (S.Star)", category: "LCD & Sparepart", cost: 153000, price: 165500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-12", name: "LCD+TS OPPO (Reno 4 SE) A74 4G / A94 4G / A94 5G / A95 4G / A95 5G / F19 / F19S / F19 Pro / F19 Pro Plus / F21S Pro / Reno 4 SE 4G / 5G / 5 Lite / 5F / 5Z / 6Z 5G / 6 Lite / 7Z 5G / 8Z 5G / Realme 7 Pro / 8 / 8 Pro / X7 Black (S.Star)", category: "LCD & Sparepart", cost: 139000, price: 151500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-13", name: "LCD+TS OPPO (Reno 5) Reno 5 4G / Reno 5 5G / Reno 6 4G / Reno 6 5G / Reno 7 5G China / K9 5G / K9 Pro 5G / Find X3 Lite / Realme GT 5G / GT Neo / GT Neo 2T / GT Master / Q3 Pro Black (S.Star)", category: "LCD & Sparepart", cost: 156000, price: 168500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-14", name: "LCD+TS OPPO F11 Pro Black (S.Star)", category: "LCD & Sparepart", cost: 164000, price: 176500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-15", name: "LCD+TS Samsung Galaxy (A02S) A02S / A025F / A03 / A035F / A03S / A037F / A04E / A042F / M02S / M025F / M04 / M045F / F02S / E025 / F04 / E045F Black (S.Star)", category: "LCD & Sparepart", cost: 135000, price: 147500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-16", name: "LCD+TS Samsung Galaxy (A23 4G/M336) A235F / A23 5G / A236B / A13 4G / A135F / A137F / M13 4G / M135F / M23 5G / M236B / M33 5G / M336B / F13 / E135F / F23 / E236B Black (S.Star)", category: "LCD & Sparepart", cost: 144000, price: 156500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-17", name: "LCD+TS Vivo (Y02) Y02T / Y02A / Y11 2023 Black (S.Star)", category: "LCD & Sparepart", cost: 149000, price: 161500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-18", name: "LCD+TS Vivo (Y03) Y03 / Y03T / Y18 / Y18E / Y18S / Y28S 5G / T3 Lite 5G Black (S.Star)", category: "LCD & Sparepart", cost: 141000, price: 153500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-19", name: "LCD+TS Vivo (Y04/Y05) Y04 / Y04S / Y05 4G / Y05E / Y11 5G / Y11D / Y19 5G / Y19S 5G / Y19S GT 5G / Y19E / Y29S 5G / Y29T 5G / Y50 5G / T4 Lite 5G / Z10 Lite 5G Black (S.Star)", category: "LCD & Sparepart", cost: 146000, price: 158500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-20", name: "LCD+TS Vivo (Y20/Y21/Y22/Y33S) Y01 / Y01A / Y02S / Y11S / Y12A / Y12C / Y12S / Y15A / Y15C / Y15S / Y16 / Y17S / Y20A / Y20C / Y20G / Y20i / Y20S / Y20T / Y21A / Y21E / Y21S / Y21T / Y22S / Y28 5G / Y3S / Y55 5G / Y56 / Y75 5G / Y77 / T1 5G Black (S.Star)", category: "LCD & Sparepart", cost: 135000, price: 147500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-21", name: "LCD+TS Vivo (Y20/Y21/Y22/Y33S/Y35/Y52S) Y01 / Y01A / Y02S / Y12A / Y12S / Y15A / Y15C / Y15S / Y16 / Y17S / Y20A / Y20i / Y20S / Y20T / Y21A / Y21S / Y21T / Y22S / Y33T / Y51 / Y51A / Y53S 5G / Y56 5G / Y72 5G / Y75 5G / Y76 5G / T1 5G Black (S.Star)", category: "LCD & Sparepart", cost: 138000, price: 150500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-22", name: "LCD+TS Vivo (Y33S/Y35/Y52S) Y21T / Y31 / Y31S 5G / Y33S / Y33T / Y35 / Y35 5G / Y51 / Y51A / Y52 5G / Y53S 5G / Y55 5G / Y55S / Y56 5G / Y72 5G / Y74S / Y75 5G / Y76 5G / Y76S / Y77 5G / T1 5G / T1X / T2X 5G / U3 / U3X 5G / Z3 / Z5X 5G Black (S.Star)", category: "LCD & Sparepart", cost: 134000, price: 146500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-23", name: "LCD+TS Vivo (Y38 5G/Y29/Y58 5G) Y19S / Y19S Pro / Y21D / Y28 4G / Y29 4G / Y29 5G / Y38 5G / Y39 5G / Y37 Pro / Y58 5G / Y59 5G / Y200i / Y200T / Y300i / T3X 5G / T4X 5G / Z10X 5G / iQOO Z9X 5G Black (S.Star)", category: "LCD & Sparepart", cost: 149000, price: 161500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-24", name: "LCD+TS Xiaomi (Redmi 9) Redmi 9 Prime / Poco M2 Black (S.Star)", category: "LCD & Sparepart", cost: 142000, price: 154500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" },
+    { id: "lcd-ss-25", name: "LCD+TS Xiaomi (Redmi A7 Pro 4G) Redmi 15A / A7 Pro 4G / A7 Pro 5G / Poco C81 / C81 Pro / C85X Black (S.Star)", category: "LCD & Sparepart", cost: 175000, price: 187500, stock: 20, img: "assets/lcd/lcd-sstar.jpg", desc: "Kualitas S.Star • Warna Hitam" }
+  ];
+
+  const KEYPAD_CATALOG = [
+    { id: "kpd-001", name: "Keypad On/Off + Vol Xiaomi Redmi Note 9 Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-002", name: "Keypad On/Off + Vol Xiaomi Redmi Note 9 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-003", name: "Keypad On/Off + Vol Xiaomi Redmi Note 8 Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-004", name: "Keypad On/Off + Vol Xiaomi Redmi Note 8 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-005", name: "Keypad On/Off + Vol Xiaomi Redmi Note 8 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-006", name: "Keypad On/Off + Vol Xiaomi Redmi Note 7 / Note 7 Pro Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-007", name: "Keypad On/Off + Vol Xiaomi Redmi Note 6 / Note 6 Pro Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-008", name: "Keypad On/Off + Vol Xiaomi Redmi Note 5 / Redmi Note 5 Pro Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-009", name: "Keypad On/Off + Vol Xiaomi Redmi Note 15 5G Black", category: "Keypad", cost: 8000, price: 10000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-010", name: "Keypad On/Off + Vol Xiaomi Redmi Note 14 4G Midnight Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Midnight Black" },
+    { id: "kpd-011", name: "Keypad On/Off + Vol Xiaomi Redmi Note 13 4G Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-012", name: "Keypad On/Off + Vol Xiaomi Redmi A1 / A1 Plus / A2 / A2 Plus Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-013", name: "Keypad On/Off + Vol Xiaomi Redmi 9A / 9C Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-014", name: "Keypad On/Off + Vol Xiaomi Redmi 9A / 9C Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-015", name: "Keypad On/Off + Vol Xiaomi Redmi 9 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-016", name: "Keypad On/Off + Vol Xiaomi Redmi 9 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-017", name: "Keypad On/Off + Vol Xiaomi Redmi 8 / 8A Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-018", name: "Keypad On/Off + Vol Xiaomi Redmi 8 / 8A Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-019", name: "Keypad On/Off + Vol Vivo Y91 / Y91C / Y93 / Y95 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-020", name: "Keypad On/Off + Vol Vivo Y81 / Y83 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-021", name: "Keypad On/Off + Vol Vivo Y71 Gold", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Gold" },
+    { id: "kpd-022", name: "Keypad On/Off + Vol Vivo Y71 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-023", name: "Keypad On/Off + Vol Vivo Y30 / Y50 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-024", name: "Keypad On/Off + Vol Vivo Y30 / Y50 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-025", name: "Keypad On/Off + Vol Vivo Y19 2019 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-026", name: "Keypad On/Off + Vol Vivo Y11 / Y12 / Y15 / Y17 Red", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Red" },
+    { id: "kpd-027", name: "Keypad On/Off + Vol Vivo Y11 / Y12 / Y15 / Y17 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-028", name: "Keypad On/Off + Vol Vivo Y11 / Y12 / Y15 / Y17 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-029", name: "Keypad On/Off + Vol Vivo Y02 / Y02T Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-030", name: "Keypad On/Off + Vol Vivo V9 / Y85 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-031", name: "Keypad On/Off + Vol Vivo V23E Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-032", name: "Keypad On/Off + Vol Vivo V20 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-033", name: "Keypad On/Off + Vol Vivo V19 Silver", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-034", name: "Keypad On/Off + Vol Vivo V15 Silver", category: "Keypad", cost: 4000, price: 6000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-035", name: "Keypad On/Off + Vol Vivo V15 Pro Blue", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-036", name: "Keypad On/Off + Vol Vivo V15 Blue", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-037", name: "Keypad On/Off + Vol Samsung M20 / M205 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-038", name: "Keypad On/Off + Vol Samsung J730 / J7 Pro / J530 / J5 Pro / J3 Pro / J330 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-039", name: "Keypad On/Off + Vol Samsung Galaxy S20 FE 4G / G780F Silver", category: "Keypad", cost: 4000, price: 6000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-040", name: "Keypad On/Off + Vol Samsung A53 5G / A536E / A73 5G / A736B Black", category: "Keypad", cost: 4000, price: 6000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-041", name: "Keypad On/Off + Vol Samsung A52 4G / A525 / 5G / A526 / A52S 5G / A528 / A72 4G / A725 Violet", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Violet" },
+    { id: "kpd-042", name: "Keypad On/Off + Vol Samsung A52 4G / A525 / 5G / A526 / A52S 5G / A528 / A72 4G / A725 Silver", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-043", name: "Keypad On/Off + Vol Samsung A52 4G / A525 / 5G / A526 / A52S 5G / A528 / A72 4G / A725 Black", category: "Keypad", cost: 4000, price: 6000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-044", name: "Keypad On/Off + Vol Samsung A51 / A515 / A515F / A71 / A715 Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-045", name: "Keypad On/Off + Vol Samsung A51 / A515 / A515F / A71 / A715 Blue", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-046", name: "Keypad On/Off + Vol Samsung A51 / A515 / A515F / A71 / A715 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-047", name: "Keypad On/Off + Vol Samsung A34 5G / A346E / A54 5G / A546E Violet", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Violet" },
+    { id: "kpd-048", name: "Keypad On/Off + Vol Samsung A34 5G / A346E / A54 5G / A546E Silver", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-049", name: "Keypad On/Off + Vol Samsung A31 / A315 Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-050", name: "Keypad On/Off + Vol Samsung A31 / A315 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-051", name: "Keypad On/Off + Vol Samsung A21S / A217 Blue", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-052", name: "Keypad On/Off + Vol Samsung A20S / A207 / A207F Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-053", name: "Keypad On/Off + Vol Samsung A20S / A207 / A207F Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-054", name: "Keypad On/Off + Vol Samsung A20 / A30 / A30S / A40 / A50 / A50S / A70 Green", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-055", name: "Keypad On/Off + Vol Samsung A20 / A30 / A30S / A40 / A50 / A50S / A70 Blue", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-056", name: "Keypad On/Off + Vol Samsung A11 / A115 / M11 / M115 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-057", name: "Keypad On/Off + Vol Samsung A10S / A107 / A107F Red", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Red" },
+    { id: "kpd-058", name: "Keypad On/Off + Vol Samsung A10S / A107 / A107F Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-059", name: "Keypad On/Off + Vol Samsung A10 / A105 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-060", name: "Keypad On/Off + Vol Samsung A05 / A055F Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-061", name: "Keypad On/Off + Vol Samsung A05 / A055F Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-062", name: "Keypad On/Off + Vol Samsung A04E / A042 / A042F Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-063", name: "Keypad On/Off + Vol Samsung A04 / A045 / A045F Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-064", name: "Keypad On/Off + Vol Samsung A03 Core / A032 / A032F Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-065", name: "Keypad On/Off + Vol Samsung A02S / A025 / A025F / A03 / A035 Blue", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-066", name: "Keypad On/Off + Vol Samsung A02S / A025 / A025F / A03 / A035 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-067", name: "Keypad On/Off + Vol Samsung A02 / A022 / A32 4G / A325 / A42 Blue", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-068", name: "Keypad On/Off + Vol Samsung A01 / A015 / A015F Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-069", name: "Keypad On/Off + Vol OPPO Reno 7 4G Gold", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Gold" },
+    { id: "kpd-070", name: "Keypad On/Off + Vol OPPO Reno 7 4G Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-071", name: "Keypad On/Off + Vol OPPO Reno 6 5G Black", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-072", name: "Keypad On/Off + Vol OPPO Reno 6 5G Aurora", category: "Keypad", cost: 6000, price: 8000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Aurora" },
+    { id: "kpd-073", name: "Keypad On/Off + Vol OPPO Reno 5F Fantastic Purple", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Fantastic Purple" },
+    { id: "kpd-074", name: "Keypad On/Off + Vol OPPO Reno 5F Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-075", name: "Keypad On/Off + Vol OPPO Reno 5 4G / 5G / Reno 6 4G / Realme GT Master Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-076", name: "Keypad On/Off + Vol OPPO Reno 4F Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-077", name: "Keypad On/Off + Vol OPPO Reno 3 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-078", name: "Keypad On/Off + Vol OPPO Realme C30 Light Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Light Blue" },
+    { id: "kpd-079", name: "Keypad On/Off + Vol OPPO Realme C3 Red", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Red" },
+    { id: "kpd-080", name: "Keypad On/Off + Vol OPPO Realme C3 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-081", name: "Keypad On/Off + Vol OPPO Realme C21Y / C25Y Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-082", name: "Keypad On/Off + Vol OPPO Realme C21Y / C25Y Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-083", name: "Keypad On/Off + Vol OPPO Realme C20 / C21 / C11 2021 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-084", name: "Keypad On/Off + Vol OPPO Realme C20 / C21 / C11 2021 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-085", name: "Keypad On/Off + Vol OPPO Realme C2 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-086", name: "Keypad On/Off + Vol OPPO Realme C2 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-087", name: "Keypad On/Off + Vol OPPO Realme C11 / C12 / C15 / C25 Grey", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Grey" },
+    { id: "kpd-088", name: "Keypad On/Off + Vol OPPO Realme C11 / C12 / C15 / C25 Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-089", name: "Keypad On/Off + Vol OPPO Realme C11 / C12 / C15 / C25 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-090", name: "Keypad On/Off + Vol OPPO Realme C11 / C12 / C15 / C25 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-091", name: "Keypad On/Off + Vol OPPO Realme 5i Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-092", name: "Keypad On/Off + Vol OPPO Realme 5i Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-093", name: "Keypad On/Off + Vol OPPO Realme 5 Pro Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-094", name: "Keypad On/Off + Vol OPPO Realme 5 Pro Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-095", name: "Keypad On/Off + Vol OPPO F9 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-096", name: "Keypad On/Off + Vol OPPO F7 Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-097", name: "Keypad On/Off + Vol OPPO F7 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-098", name: "Keypad On/Off + Vol OPPO F5 / A73 / Find 5 / F5 Youth Red", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Red" },
+    { id: "kpd-099", name: "Keypad On/Off + Vol OPPO F5 / A73 / Find 5 / F5 Youth Gold", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Gold" },
+    { id: "kpd-100", name: "Keypad On/Off + Vol OPPO F11 Pro Purple", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Purple" },
+    { id: "kpd-101", name: "Keypad On/Off + Vol OPPO F11 Black / Marble Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black / Marble Green" },
+    { id: "kpd-102", name: "Keypad On/Off + Vol OPPO A95 (CPH2365) Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-103", name: "Keypad On/Off + Vol OPPO A95 (CPH2365) Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-104", name: "Keypad On/Off + Vol OPPO A83 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-105", name: "Keypad On/Off + Vol OPPO A78 4G Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-106", name: "Keypad On/Off + Vol OPPO A78 4G Aqua Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Aqua Green" },
+    { id: "kpd-107", name: "Keypad On/Off + Vol OPPO A74 4G Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-108", name: "Keypad On/Off + Vol OPPO A74 4G Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-109", name: "Keypad On/Off + Vol OPPO A71 Gold", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Gold" },
+    { id: "kpd-110", name: "Keypad On/Off + Vol OPPO A71 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-111", name: "Keypad On/Off + Vol OPPO A59T / F1S Gold", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Gold" },
+    { id: "kpd-112", name: "Keypad On/Off + Vol OPPO A53 2020 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-113", name: "Keypad On/Off + Vol OPPO A53 2020 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-114", name: "Keypad On/Off + Vol OPPO A5 2020 / A9 2020 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-115", name: "Keypad On/Off + Vol OPPO A5 2020 / A9 2020 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-116", name: "Keypad On/Off + Vol OPPO A3S 1853 / Realme C1 Red", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Red" },
+    { id: "kpd-117", name: "Keypad On/Off + Vol OPPO A3S 1853 / Realme C1 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-118", name: "Keypad On/Off + Vol OPPO A3S 1853 / Realme C1 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-119", name: "Keypad On/Off + Vol OPPO A3S 1803 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-120", name: "Keypad On/Off + Vol OPPO A3S 1803 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-121", name: "Keypad On/Off + Vol OPPO A39 / A57 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-122", name: "Keypad On/Off + Vol OPPO A31 2020 White", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna White" },
+    { id: "kpd-123", name: "Keypad On/Off + Vol OPPO A31 2020 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-124", name: "Keypad On/Off + Vol OPPO A1K Red", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Red" },
+    { id: "kpd-125", name: "Keypad On/Off + Vol OPPO A1K Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-126", name: "Keypad On/Off + Vol OPPO A15 / A15S Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-127", name: "Keypad On/Off + Vol OPPO A15 / A15S Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-128", name: "Keypad On/Off + Vol OPPO A15 / A15S Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-129", name: "Keypad On/Off + Vol OPPO A12 / A5S / A7 Silver", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-130", name: "Keypad On/Off + Vol OPPO A12 / A5S / A7 Red", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Red" },
+    { id: "kpd-131", name: "Keypad On/Off + Vol OPPO A12 / A5S / A7 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-132", name: "Keypad On/Off + Vol OPPO A12 / A5S / A7 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-133", name: "Keypad On/Off + Vol Itel S25 Ultra / S686LN Silver", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-134", name: "Keypad On/Off + Vol iPhone XR Black", category: "Keypad", cost: 13000, price: 15000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-135", name: "Keypad On/Off + Vol Infinix Smart 7 / X6515 Light Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Light Green" },
+    { id: "kpd-136", name: "Keypad On/Off + Vol Infinix Smart 7 / X6515 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-137", name: "Keypad On/Off + Vol Infinix Smart 6 / X6511 Green", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-138", name: "Keypad On/Off + Vol Infinix Smart 6 / X6511 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-139", name: "Keypad On/Off + Vol Infinix Smart 6 / X6511 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-140", name: "Keypad On/Off + Vol Infinix Smart 6 HD / X6512 Blue", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-141", name: "Keypad On/Off + Vol Infinix Smart 6 HD / X6512 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-142", name: "Keypad On/Off + Vol Infinix Smart 6 HD / X6512 Aqua Sky", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Aqua Sky" },
+    { id: "kpd-143", name: "Keypad On/Off + Vol Infinix Smart 5 / X657 Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-144", name: "Keypad On/Off + Vol Infinix Smart 5 / X657 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-145", name: "Keypad On/Off + Vol Infinix Smart 4 / 4C / X653 / X653C Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-146", name: "Keypad On/Off + Vol Infinix Note 40S / X6850B Black", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-147", name: "Keypad On/Off + Vol Infinix Note 40 Pro / X6850 Gold", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Gold" },
+    { id: "kpd-148", name: "Keypad On/Off + Vol Infinix Hot 9 Play / X680 Purple", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Purple" },
+    { id: "kpd-149", name: "Keypad On/Off + Vol Infinix Hot 9 Play / X680 Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-150", name: "Keypad On/Off + Vol Infinix Hot 9 Play / X680 Blue", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-151", name: "Keypad On/Off + Vol Infinix Hot 9 Play / X680 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-152", name: "Keypad On/Off + Vol Infinix Hot 8 / X650 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-153", name: "Keypad On/Off + Vol Infinix Hot 50 Pro Plus / X6880 Silver", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-154", name: "Keypad On/Off + Vol Infinix Hot 50 Pro 4G / X6881 Black", category: "Keypad", cost: 6000, price: 8000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-155", name: "Keypad On/Off + Vol Infinix Hot 12i / X6653 Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-156", name: "Keypad On/Off + Vol Infinix Hot 12i / X6653 Gold", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Gold" },
+    { id: "kpd-157", name: "Keypad On/Off + Vol Infinix Hot 12i / X6653 Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-158", name: "Keypad On/Off + Vol Infinix Hot 11S / X6812 Green", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Green" },
+    { id: "kpd-159", name: "Keypad On/Off + Vol Infinix Hot 11S / X6812 Black", category: "Keypad", cost: 3000, price: 5000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-160", name: "Keypad On/Off + Vol Infinix Hot 11 / X662 Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-161", name: "Keypad On/Off + Vol Infinix Hot 10S / X689 / X689C Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-162", name: "Keypad On/Off + Vol Infinix Hot 10S / X689 / X689C Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-163", name: "Keypad On/Off + Vol Infinix Hot 10 / X682B Light Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Light Blue" },
+    { id: "kpd-164", name: "Keypad On/Off + Vol Infinix Hot 10 / X682B Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-165", name: "Keypad On/Off + Vol Infinix Hot 10 Play / X688C / X688B Blue", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Blue" },
+    { id: "kpd-166", name: "Keypad On/Off + Vol Infinix Hot 10 Play / X688C / X688B Black", category: "Keypad", cost: 2000, price: 4000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" },
+    { id: "kpd-167", name: "Keypad On/Off + Vol Infinix GT 20 Pro / X6871 Silver", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Silver" },
+    { id: "kpd-168", name: "Keypad On/Off + Vol Infinix GT 20 Pro / X6871 Black", category: "Keypad", cost: 5000, price: 7000, stock: 50, img: "assets/keypad/keypad-tombol.jpg", desc: "Tombol Luar On/Off + Volume • Warna Black" }
+  ];
+
   const DEFAULT_PRODUCTS = [
-    {
-      id: "p1",
-      name: "Charger HP Fast Charging",
-      category: "Charger & Kabel",
-      cost: 24000,
-      price: 35000,
-      stock: 25,
-      img: "",
-      desc: "Adaptor charger harian stabil untuk kebutuhan konter dan pelanggan."
-    },
-    {
-      id: "p2",
-      name: "Kabel Data Type-C / Micro",
-      category: "Charger & Kabel",
-      cost: 9000,
-      price: 15000,
-      stock: 40,
-      img: "",
-      desc: "Kabel data kuat untuk charging dan transfer data."
-    },
-    {
-      id: "p3",
-      name: "Tempered Glass Full Lem",
-      category: "Aksesoris & Tempered",
-      cost: 5500,
-      price: 10000,
-      stock: 50,
-      img: "",
-      desc: "Pelindung layar anti gores bening dan responsif."
-    },
-    {
-      id: "p4",
-      name: "LCD HP + Touchscreen Set",
-      category: "LCD & Sparepart",
-      cost: 115000,
-      price: 155000,
-      stock: 8,
-      img: "",
-      desc: "Sparepart LCD set untuk teknisi dan konter servis."
-    }
+    ...ANTI_GORES_CATALOG,
+    ...FLEKSIBEL_CATALOG,
+    ...LCD_CATALOG,
+    ...KEYPAD_CATALOG,
+    { id: "p1", name: "Charger HP Fast Charging", category: "Charger & Kabel", cost: 24000, price: 35000, stock: 25, img: "", desc: "Adaptor charger harian stabil untuk kebutuhan konter dan pelanggan." },
+    { id: "p2", name: "Kabel Data Type-C / Micro", category: "Charger & Kabel", cost: 9000, price: 15000, stock: 40, img: "", desc: "Kabel data kuat untuk charging dan transfer data." },
+    { id: "p4", name: "LCD HP + Touchscreen Set", category: "LCD & Sparepart", cost: 115000, price: 155000, stock: 8, img: "", desc: "Sparepart LCD set untuk teknisi dan konter servis." }
   ];
 
   let state = {
@@ -564,9 +879,14 @@
     t.textContent = msg;
     t.style.display = "block";
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => {
-      t.style.display = "none";
-    }, 2200);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2400);
+  }
+
+  function saveState() {
+    localStorage.setItem("dk_config", JSON.stringify(state.config));
+    localStorage.setItem("dk_products", JSON.stringify(state.products));
+    localStorage.setItem("dk_orders", JSON.stringify(state.orders));
+    localStorage.setItem("dk_cs_threads", JSON.stringify(state.csThreads));
   }
 
   function loadState() {
@@ -586,38 +906,43 @@
     }
   }
 
-  function saveState() {
-    localStorage.setItem("dk_config", JSON.stringify(state.config));
-    localStorage.setItem("dk_products", JSON.stringify(state.products));
-    localStorage.setItem("dk_orders", JSON.stringify(state.orders));
-    localStorage.setItem("dk_cs_threads", JSON.stringify(state.csThreads));
+  function mergeSparepartCatalog() {
+    ["Anti Gores HP", "Anti Gores Tablet", "Fleksibel", "LCD & Sparepart", "Keypad"].forEach((cat) => {
+      if (!state.config.categories.includes(cat)) state.config.categories.push(cat);
+    });
+    const catalogPool = [
+      ...ANTI_GORES_CATALOG,
+      ...FLEKSIBEL_CATALOG,
+      ...LCD_CATALOG,
+      ...KEYPAD_CATALOG
+    ];
+    const existingIds = new Set(state.products.map((p) => p.id));
+    let added = 0;
+    catalogPool.forEach((item) => {
+      if (!existingIds.has(item.id)) {
+        state.products.unshift({ ...item });
+        added++;
+      }
+    });
+    saveState();
+    renderProductFormCategories();
+    renderAdminProducts();
+    renderAdminStats();
+    showToast(added > 0 ? `Berhasil memuat ${added} item katalog` : "Semua katalog sudah ada");
   }
 
   function applyTheme() {
     document.documentElement.style.setProperty("--primary", state.config.themeColor || "#ee4d2d");
-    document.getElementById("adminStoreSubtitle").textContent = (state.config.storeName || "DUNIA KONTER") + " • Panel Terpisah";
-  }
-
-  function syncAdminView() {
-    loadState();
-    applyTheme();
-    if (state.isAdminLoggedIn) {
-      document.getElementById("adminLoginBox").style.display = "none";
-      document.getElementById("adminDashboard").style.display = "block";
-      renderAdminDashboard();
-    } else {
-      document.getElementById("adminLoginBox").style.display = "block";
-      document.getElementById("adminDashboard").style.display = "none";
-    }
+    document.getElementById("adminStoreSubtitle").textContent = `${state.config.storeName} • Panel Terpisah`;
   }
 
   function loginAdmin() {
-    loadState();
     const pin = document.getElementById("adminPinInput").value.trim();
-    if (pin === state.config.adminPin) {
+    if (pin === (state.config.adminPin || "123456")) {
       state.isAdminLoggedIn = true;
-      document.getElementById("adminPinInput").value = "";
-      syncAdminView();
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminDashboard").style.display = "block";
+      renderAdminDashboard();
       showToast("Login admin berhasil");
     } else {
       showToast("PIN admin salah");
@@ -626,239 +951,89 @@
 
   function logoutAdmin() {
     state.isAdminLoggedIn = false;
-    syncAdminView();
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("adminDashboard").style.display = "none";
+    document.getElementById("adminLoginBox").style.display = "block";
   }
 
-  function switchAdminTab(tabName) {
-    loadState();
-    document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById("tabBtn-" + tabName).classList.add("active");
-
-    document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
-    document.getElementById("adminTab-" + tabName).classList.add("active");
-
-    if (tabName === "chatcs") renderAdminChatList();
-    if (tabName === "pesanan") renderAdminDashboard();
-  }
-
-  function selectAdminThread(threadId) {
-    state.adminSelectedThreadId = threadId;
-    renderAdminChatList();
-  }
-
-  function renderAdminChatList() {
-    const tabsWrap = document.getElementById("adminThreadTabs");
-    const labelEl = document.getElementById("adminActiveThreadLabel");
-    const wrap = document.getElementById("adminChatMessages");
-    if (!wrap) return;
-
-    const threadIds = Object.keys(state.csThreads);
-    if (!threadIds.length) {
-      if (tabsWrap) tabsWrap.innerHTML = "";
-      if (labelEl) labelEl.textContent = "Ruang Chat: Belum ada akun customer";
-      wrap.innerHTML = `<div style="font-size:12px; color:var(--muted); padding:10px;">Belum ada pesan masuk dari akun customer.</div>`;
-      return;
-    }
-
-    if (!state.adminSelectedThreadId || !state.csThreads[state.adminSelectedThreadId]) {
-      state.adminSelectedThreadId = threadIds[0];
-    }
-
-    if (tabsWrap) {
-      tabsWrap.innerHTML = threadIds.map(tid => `
-        <button type="button" class="thread-chip ${state.adminSelectedThreadId === tid ? "active" : ""}" onclick="selectAdminThread('${tid.replace(/'/g, "\\'")}')">
-          👤 ${tid} (${(state.csThreads[tid] || []).length})
-        </button>
-      `).join("");
-    }
-
-    if (labelEl) {
-      labelEl.textContent = "Ruang Chat Pribadi Akun: " + state.adminSelectedThreadId;
-    }
-
-    const activeMsgs = state.csThreads[state.adminSelectedThreadId] || [];
-    wrap.innerHTML = activeMsgs.map(m => `
-      <div style="margin-bottom:8px; padding:7px 9px; border-radius:7px; background:${m.sender === "admin" ? "#fff5f2" : "#ffffff"}; border:1px solid var(--border); font-size:12px;">
-        <strong>${m.sender === "admin" ? "Admin" : state.adminSelectedThreadId}</strong> <span style="font-size:10px; color:var(--muted);">(${m.time})</span>
-        <div style="margin-top:3px;">${m.text}</div>
-      </div>
-    `).join("");
-    wrap.scrollTop = wrap.scrollHeight;
-  }
-
-  function sendAdminReply() {
-    loadState();
-    const inp = document.getElementById("adminReplyInput");
-    const txt = (inp.value || "").trim();
-    if (!txt) return;
-    const tid = state.adminSelectedThreadId;
-    if (!tid || !state.csThreads[tid]) {
-      return showToast("Pilih akun customer terlebih dahulu");
-    }
-    const nowTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-    state.csThreads[tid].push({ sender: "admin", text: txt, time: nowTime });
-    inp.value = "";
-    saveState();
-    renderAdminChatList();
-    showToast("Balasan terkirim ke " + tid);
+  function switchAdminTab(tab) {
+    document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".admin-section").forEach((s) => s.classList.remove("active"));
+    document.getElementById(`tabBtn-${tab}`).classList.add("active");
+    document.getElementById(`adminTab-${tab}`).classList.add("active");
+    if (tab === "chatcs") renderAdminChatThreads();
   }
 
   function renderAdminDashboard() {
-    const validOrders = state.orders.filter(o => o.status !== "Dibatalkan");
-    const omzet = validOrders.reduce((s, o) => s + o.subtotal, 0);
-    const profit = validOrders.reduce((s, o) => s + (o.profit || 0), 0);
+    renderAdminStats();
+    renderProductFormCategories();
+    renderAdminProducts();
+    renderAdminCategories();
+    renderStoreSettingsForm();
+    renderAdminPayments();
+    renderAdminOrders();
+    renderAdminChatThreads();
+    resetProductForm();
+  }
 
+  function renderAdminStats() {
+    const omzet = state.orders.reduce((s, o) => s + Number(o.total || 0), 0);
+    const totalStock = state.products.reduce((s, p) => s + Number(p.stock || 0), 0);
     document.getElementById("adminStats").innerHTML = `
-      <div class="stat-card"><small>Total Produk</small><div>${state.products.length} item</div></div>
-      <div class="stat-card"><small>Total Order</small><div>${state.orders.length} order</div></div>
-      <div class="stat-card"><small>Omzet Produk</small><div style="color:#1d4ed8;">${rupiah(omzet)}</div></div>
-      <div class="stat-card"><small>Estimasi Laba</small><div style="color:var(--success);">${rupiah(profit)}</div></div>
+      <div class="stat-card"><small>Total Produk</small><div>${state.products.length}</div></div>
+      <div class="stat-card"><small>Total Stok</small><div>${totalStock}</div></div>
+      <div class="stat-card"><small>Pesanan</small><div>${state.orders.length}</div></div>
+      <div class="stat-card"><small>Omzet Tercatat</small><div>${rupiah(omzet)}</div></div>
     `;
-
-    const pCatSel = document.getElementById("pCat");
-    pCatSel.innerHTML = state.config.categories.map(c =>
-      `<option value="${c}">${c}</option>`
-    ).join("");
-
-    document.getElementById("adminProductList").innerHTML = state.products.map(p => `
-      <div class="list-row">
-        <div>
-          <div style="font-size:12.5px; font-weight:700;">${p.name}</div>
-          <div style="font-size:10.5px; color:var(--primary); font-weight:600;">${p.category}</div>
-          <div style="font-size:11px; color:var(--muted);">
-            Modal: ${rupiah(p.cost)} | Jual: <b>${rupiah(p.price)}</b> | Stok: <b>${p.stock}</b>
-          </div>
-        </div>
-        <div style="display:flex; gap:5px;">
-          <button class="btn-secondary" onclick="editProduct('${p.id}')">Edit</button>
-          <button class="btn-danger" onclick="deleteProduct('${p.id}')">Hapus</button>
-        </div>
-      </div>
-    `).join("");
-
-    document.getElementById("adminCategoryList").innerHTML = state.config.categories.map((cat, idx) => `
-      <div class="list-row">
-        <span style="font-size:13px; font-weight:600;">${cat}</span>
-        <div style="display:flex; gap:5px;">
-          <button class="btn-secondary" onclick="renameCategory(${idx})">Ubah</button>
-          <button class="btn-danger" onclick="deleteCategory(${idx})">Hapus</button>
-        </div>
-      </div>
-    `).join("");
-
-    document.getElementById("cfgStoreName").value = state.config.storeName;
-    document.getElementById("cfgStoreTagline").value = state.config.storeTagline;
-    document.getElementById("cfgWaNumber").value = state.config.waNumber;
-    document.getElementById("cfgBankInfo").value = state.config.bankInfo || "";
-    document.getElementById("cfgAutoRedirectWa").checked = state.config.autoRedirectWaOnTransfer !== false;
-    document.getElementById("cfgThemeColor").value = state.config.themeColor;
-    document.getElementById("cfgAdminPin").value = state.config.adminPin;
-    document.getElementById("cfgBannerTag").value = state.config.bannerTag;
-    document.getElementById("cfgBannerTitle").value = state.config.bannerTitle;
-    document.getElementById("cfgBannerDesc").value = state.config.bannerDesc;
-
-    document.getElementById("adminPaymentList").innerHTML = state.config.paymentMethods.map((m, idx) => `
-      <div class="list-row">
-        <span style="font-size:12.5px;">${m}</span>
-        <button class="btn-danger" onclick="deletePaymentOption(${idx})">Hapus</button>
-      </div>
-    `).join("");
-
-    document.getElementById("adminOrderList").innerHTML = state.orders.length ? state.orders.map(o => `
-      <div style="border:1px solid var(--border); border-radius:8px; padding:8px; margin-bottom:8px;">
-        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
-          <span>${o.id} — ${o.customer.name} (${o.accountId || "-"})</span>
-          <span style="color:var(--primary);">${rupiah(o.subtotal)}</span>
-        </div>
-        <div style="font-size:11px; color:var(--muted); margin:4px 0;">
-          ${o.items.map(i => `${i.name} x${i.qty}`).join(", ")}
-        </div>
-        <div style="font-size:11px; color:#7c2d12;">Alamat: ${o.customer.address} • Ongkir: Dikonfirmasi CS</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:6px;">
-          <span style="font-size:11px; color:var(--success); font-weight:700;">Laba: ${rupiah(o.profit || 0)}</span>
-          <select style="padding:4px 6px; font-size:11px; border-radius:6px;" onchange="updateOrderStatus('${o.id}', this.value)">
-            ${["Menunggu Konfirmasi CS & Pembayaran", "Menunggu Pembayaran", "Dikemas", "Dikirim", "Selesai", "Dibatalkan"].map(st =>
-              `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
-            ).join("")}
-          </select>
-        </div>
-      </div>
-    `).join("") : `<p style="font-size:12px; color:var(--muted);">Belum ada pesanan masuk.</p>`;
-
-    renderAdminChatList();
   }
 
-  function addCategory() {
-    const val = document.getElementById("newCatInput").value.trim();
-    if (!val) return showToast("Masukkan nama kategori");
-    if (state.config.categories.includes(val)) return showToast("Kategori sudah ada");
-    state.config.categories.push(val);
-    document.getElementById("newCatInput").value = "";
-    saveState();
-    renderAdminDashboard();
-    showToast("Kategori ditambahkan");
+  function renderProductFormCategories() {
+    const sel = document.getElementById("pCat");
+    sel.innerHTML = state.config.categories.map((c) => `<option value="${c}">${c}</option>`).join("");
   }
 
-  function renameCategory(idx) {
-    const oldName = state.config.categories[idx];
-    const newName = prompt("Ubah nama kategori:", oldName);
-    if (!newName || !newName.trim() || newName.trim() === oldName) return;
-    const clean = newName.trim();
-    state.config.categories[idx] = clean;
-    state.products.forEach(p => {
-      if (p.category === oldName) p.category = clean;
-    });
-    saveState();
-    renderAdminDashboard();
-    showToast("Kategori diperbarui");
+  function handleProductImageUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement("canvas");
+        const maxW = 600;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+        document.getElementById("pImg").value = dataUrl;
+        document.getElementById("pImgPreview").src = dataUrl;
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
   }
 
-  function deleteCategory(idx) {
-    if (state.config.categories.length <= 1) return showToast("Minimal harus ada 1 kategori");
-    const removed = state.config.categories.splice(idx, 1)[0];
-    const fallback = state.config.categories[0];
-    state.products.forEach(p => {
-      if (p.category === removed) p.category = fallback;
-    });
-    saveState();
-    renderAdminDashboard();
-    showToast("Kategori dihapus");
+  function syncPreviewFromUrl() {
+    const val = document.getElementById("pImg").value.trim();
+    document.getElementById("pImgPreview").src = val || PLACEHOLDER_IMG;
   }
 
-  function saveStoreSettings() {
-    state.config.storeName = document.getElementById("cfgStoreName").value.trim() || "DUNIA KONTER";
-    state.config.storeTagline = document.getElementById("cfgStoreTagline").value.trim();
-    state.config.waNumber = document.getElementById("cfgWaNumber").value.trim();
-    state.config.bankInfo = document.getElementById("cfgBankInfo").value.trim();
-    state.config.autoRedirectWaOnTransfer = document.getElementById("cfgAutoRedirectWa").checked;
-    state.config.themeColor = document.getElementById("cfgThemeColor").value;
-    const newPin = document.getElementById("cfgAdminPin").value.trim();
-    if (newPin.length >= 4) state.config.adminPin = newPin;
-    state.config.bannerTag = document.getElementById("cfgBannerTag").value.trim();
-    state.config.bannerTitle = document.getElementById("cfgBannerTitle").value.trim();
-    state.config.bannerDesc = document.getElementById("cfgBannerDesc").value.trim();
-
-    saveState();
-    applyTheme();
-    showToast("Pengaturan toko disimpan");
+  function clearProductImage() {
+    document.getElementById("pImg").value = "";
+    document.getElementById("pImgFile").value = "";
+    document.getElementById("pImgPreview").src = PLACEHOLDER_IMG;
   }
 
-  function addPaymentOption() {
-    const name = document.getElementById("newPayInput").value.trim();
-    if (!name) return showToast("Nama pembayaran wajib diisi");
-    state.config.paymentMethods.push(name);
-    document.getElementById("newPayInput").value = "";
-    saveState();
-    renderAdminDashboard();
-    showToast("Metode pembayaran ditambah");
-  }
-
-  function deletePaymentOption(idx) {
-    if (state.config.paymentMethods.length <= 1) return showToast("Minimal 1 metode pembayaran");
-    state.config.paymentMethods.splice(idx, 1);
-    saveState();
-    renderAdminDashboard();
-    showToast("Metode pembayaran dihapus");
+  function resetProductForm() {
+    document.getElementById("editProductId").value = "";
+    document.getElementById("formProductTitle").textContent = "➕ Tambah Produk";
+    document.getElementById("pName").value = "";
+    document.getElementById("pCost").value = "";
+    document.getElementById("pPrice").value = "";
+    document.getElementById("pStock").value = "";
+    document.getElementById("pDesc").value = "";
+    clearProductImage();
   }
 
   function saveProduct() {
@@ -871,144 +1046,244 @@
     const img = document.getElementById("pImg").value.trim();
     const desc = document.getElementById("pDesc").value.trim();
 
-    if (!name || price <= 0) {
-      showToast("Nama produk dan harga jual wajib diisi");
-      return;
-    }
+    if (!name || price <= 0) return showToast("Nama dan harga jual wajib diisi");
 
     if (id) {
-      const idx = state.products.findIndex(p => p.id === id);
-      if (idx !== -1) {
-        state.products[idx] = { ...state.products[idx], name, category, cost, price, stock, img, desc };
-      }
+      const idx = state.products.findIndex((p) => p.id === id);
+      if (idx !== -1) state.products[idx] = { id, name, category, cost, price, stock, img, desc };
       showToast("Produk diperbarui");
     } else {
-      state.products.push({
-        id: "p_" + Date.now(),
-        name, category, cost, price, stock, img, desc
-      });
+      state.products.unshift({ id: "p_" + Date.now(), name, category, cost, price, stock, img, desc });
       showToast("Produk ditambahkan");
     }
 
     saveState();
+    renderAdminProducts();
+    renderAdminStats();
     resetProductForm();
-    renderAdminDashboard();
-  }
-
-  function setProductPreview(src) {
-    document.getElementById("pImgPreview").src = src || PLACEHOLDER_IMG;
-  }
-
-  function clearProductImage() {
-    document.getElementById("pImg").value = "";
-    document.getElementById("pImgFile").value = "";
-    setProductPreview("");
-  }
-
-  function syncPreviewFromUrl() {
-    setProductPreview(document.getElementById("pImg").value.trim());
-  }
-
-  function handleProductImageUpload(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = new Image();
-      img.onload = function() {
-        const maxSize = 600;
-        let width = img.width;
-        let height = img.height;
-
-        if (width > maxSize || height > maxSize) {
-          if (width > height) {
-            height = Math.round((height * maxSize) / width);
-            width = maxSize;
-          } else {
-            width = Math.round((width * maxSize) / height);
-            height = maxSize;
-          }
-        }
-
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-
-        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
-        document.getElementById("pImg").value = compressedDataUrl;
-        setProductPreview(compressedDataUrl);
-        showToast("Foto produk siap dipakai");
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
   }
 
   function editProduct(id) {
-    const p = state.products.find(item => item.id === id);
+    const p = state.products.find((x) => x.id === id);
     if (!p) return;
-    document.getElementById("formProductTitle").textContent = "✏️ Edit Produk";
     document.getElementById("editProductId").value = p.id;
+    document.getElementById("formProductTitle").textContent = "✏️ Edit Produk";
     document.getElementById("pName").value = p.name;
     document.getElementById("pCat").value = p.category;
-    document.getElementById("pCost").value = p.cost;
-    document.getElementById("pPrice").value = p.price;
-    document.getElementById("pStock").value = p.stock;
+    document.getElementById("pCost").value = p.cost || 0;
+    document.getElementById("pPrice").value = p.price || 0;
+    document.getElementById("pStock").value = p.stock || 0;
     document.getElementById("pImg").value = p.img || "";
-    document.getElementById("pImgFile").value = "";
-    setProductPreview(p.img || "");
+    document.getElementById("pImgPreview").src = p.img || PLACEHOLDER_IMG;
     document.getElementById("pDesc").value = p.desc || "";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function deleteProduct(id) {
-    state.products = state.products.filter(p => p.id !== id);
+    if (!confirm("Hapus produk ini?")) return;
+    state.products = state.products.filter((p) => p.id !== id);
     saveState();
-    renderAdminDashboard();
+    renderAdminProducts();
+    renderAdminStats();
     showToast("Produk dihapus");
   }
 
-  function resetProductForm() {
-    document.getElementById("formProductTitle").textContent = "➕ Tambah Produk";
-    document.getElementById("editProductId").value = "";
-    document.getElementById("pName").value = "";
-    document.getElementById("pCost").value = "";
-    document.getElementById("pPrice").value = "";
-    document.getElementById("pStock").value = "";
-    document.getElementById("pImg").value = "";
-    document.getElementById("pImgFile").value = "";
-    setProductPreview("");
-    document.getElementById("pDesc").value = "";
+  function renderAdminProducts() {
+    const wrap = document.getElementById("adminProductList");
+    if (!state.products.length) {
+      wrap.innerHTML = `<div style="font-size:12px; color:var(--muted);">Belum ada produk.</div>`;
+      return;
+    }
+    wrap.innerHTML = state.products.map((p) => `
+      <div class="list-row">
+        <img src="${p.img || PLACEHOLDER_IMG}" onerror="this.src='${PLACEHOLDER_IMG}'" style="width:44px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;" />
+        <div style="flex:1; min-width:0;">
+          <div style="font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
+          <div style="font-size:11px; color:var(--muted);">${p.category} • ${rupiah(p.price)} • Stok: ${p.stock}</div>
+        </div>
+        <div style="display:flex; gap:4px;">
+          <button class="btn-secondary" style="padding:5px 8px; font-size:11px;" onclick="editProduct('${p.id}')">Edit</button>
+          <button class="btn-danger" onclick="deleteProduct('${p.id}')">Hapus</button>
+        </div>
+      </div>
+    `).join("");
   }
 
-  function updateOrderStatus(orderId, newStatus) {
-    const o = state.orders.find(item => item.id === orderId);
-    if (!o) return;
-    o.status = newStatus;
+  function addCategory() {
+    const val = document.getElementById("newCatInput").value.trim();
+    if (!val) return;
+    if (!state.config.categories.includes(val)) state.config.categories.push(val);
+    document.getElementById("newCatInput").value = "";
     saveState();
-    renderAdminDashboard();
-    showToast("Status " + orderId + " diubah ke " + newStatus);
+    renderAdminCategories();
+    renderProductFormCategories();
+    showToast("Kategori ditambahkan");
+  }
+
+  function deleteCategory(cat) {
+    state.config.categories = state.config.categories.filter((c) => c !== cat);
+    saveState();
+    renderAdminCategories();
+    renderProductFormCategories();
+  }
+
+  function renderAdminCategories() {
+    document.getElementById("adminCategoryList").innerHTML = state.config.categories.map((c) => `
+      <div class="list-row">
+        <span style="font-size:12.5px; font-weight:600;">${c}</span>
+        <button class="btn-danger" onclick="deleteCategory('${c.replace(/'/g, "\\'")}')">Hapus</button>
+      </div>
+    `).join("");
+  }
+
+  function renderStoreSettingsForm() {
+    const c = state.config;
+    document.getElementById("cfgStoreName").value = c.storeName || "";
+    document.getElementById("cfgStoreTagline").value = c.storeTagline || "";
+    document.getElementById("cfgWaNumber").value = c.waNumber || "";
+    document.getElementById("cfgBankInfo").value = c.bankInfo || "";
+    document.getElementById("cfgAutoRedirectWa").checked = Boolean(c.autoRedirectWaOnTransfer);
+    document.getElementById("cfgThemeColor").value = c.themeColor || "#ee4d2d";
+    document.getElementById("cfgAdminPin").value = c.adminPin || "123456";
+    document.getElementById("cfgBannerTag").value = c.bannerTag || "";
+    document.getElementById("cfgBannerTitle").value = c.bannerTitle || "";
+    document.getElementById("cfgBannerDesc").value = c.bannerDesc || "";
+  }
+
+  function saveStoreSettings() {
+    state.config.storeName = document.getElementById("cfgStoreName").value.trim() || "DUNIA KONTER";
+    state.config.storeTagline = document.getElementById("cfgStoreTagline").value.trim();
+    state.config.waNumber = document.getElementById("cfgWaNumber").value.trim().replace(/\D/g, "");
+    state.config.bankInfo = document.getElementById("cfgBankInfo").value.trim();
+    state.config.autoRedirectWaOnTransfer = document.getElementById("cfgAutoRedirectWa").checked;
+    state.config.themeColor = document.getElementById("cfgThemeColor").value;
+    state.config.adminPin = document.getElementById("cfgAdminPin").value.trim() || "123456";
+    state.config.bannerTag = document.getElementById("cfgBannerTag").value.trim();
+    state.config.bannerTitle = document.getElementById("cfgBannerTitle").value.trim();
+    state.config.bannerDesc = document.getElementById("cfgBannerDesc").value.trim();
+    saveState();
+    applyTheme();
+    showToast("Pengaturan toko disimpan");
+  }
+
+  function addPaymentOption() {
+    const val = document.getElementById("newPayInput").value.trim();
+    if (!val) return;
+    if (!state.config.paymentMethods.includes(val)) state.config.paymentMethods.push(val);
+    document.getElementById("newPayInput").value = "";
+    saveState();
+    renderAdminPayments();
+  }
+
+  function deletePaymentOption(pm) {
+    state.config.paymentMethods = state.config.paymentMethods.filter((x) => x !== pm);
+    saveState();
+    renderAdminPayments();
+  }
+
+  function renderAdminPayments() {
+    document.getElementById("adminPaymentList").innerHTML = state.config.paymentMethods.map((pm) => `
+      <div class="list-row">
+        <span style="font-size:12.5px; font-weight:600;">${pm}</span>
+        <button class="btn-danger" onclick="deletePaymentOption('${pm.replace(/'/g, "\\'")}')">Hapus</button>
+      </div>
+    `).join("");
+  }
+
+  function renderAdminOrders() {
+    const wrap = document.getElementById("adminOrderList");
+    if (!state.orders.length) {
+      wrap.innerHTML = `<div style="font-size:12px; color:var(--muted);">Belum ada pesanan masuk.</div>`;
+      return;
+    }
+    wrap.innerHTML = state.orders.map((o) => `
+      <div class="list-row">
+        <div>
+          <div style="font-size:12.5px; font-weight:700;">${o.id} • ${rupiah(o.total)}</div>
+          <div style="font-size:11px; color:var(--muted);">${o.customer?.name || "-"} • ${o.paymentMethod || "-"} • ${o.status || "Menunggu"}</div>
+        </div>
+        <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding:5px;border-radius:6px;border:1px solid #d1d5db;font-size:11px;">
+          <option ${o.status==="Menunggu Konfirmasi"?"selected":""}>Menunggu Konfirmasi</option>
+          <option ${o.status==="Diproses"?"selected":""}>Diproses</option>
+          <option ${o.status==="Selesai"?"selected":""}>Selesai</option>
+        </select>
+      </div>
+    `).join("");
+  }
+
+  function updateOrderStatus(id, status) {
+    const o = state.orders.find((x) => x.id === id);
+    if (!o) return;
+    o.status = status;
+    saveState();
+    showToast("Status pesanan diperbarui");
+  }
+
+  function renderAdminChatThreads() {
+    const keys = Object.keys(state.csThreads);
+    const tabs = document.getElementById("adminThreadTabs");
+    const box = document.getElementById("adminChatMessages");
+    const lbl = document.getElementById("adminActiveThreadLabel");
+
+    if (!keys.length) {
+      tabs.innerHTML = `<span style="font-size:11.5px;color:var(--muted);">Belum ada chat customer.</span>`;
+      lbl.textContent = "Ruang Chat: -";
+      box.innerHTML = "";
+      return;
+    }
+
+    if (!state.adminSelectedThreadId || !state.csThreads[state.adminSelectedThreadId]) {
+      state.adminSelectedThreadId = keys[0];
+    }
+
+    tabs.innerHTML = keys.map((k) => {
+      const th = state.csThreads[k];
+      const active = k === state.adminSelectedThreadId ? "active" : "";
+      return `<button type="button" class="thread-chip ${active}" onclick="selectAdminThread('${k}')">${th.customerName || k}</button>`;
+    }).join("");
+
+    const activeThread = state.csThreads[state.adminSelectedThreadId];
+    lbl.textContent = `Ruang Chat: ${activeThread.customerName || state.adminSelectedThreadId}`;
+    box.innerHTML = (activeThread.messages || []).map((m) => `
+      <div style="margin-bottom:6px; padding:6px 8px; border-radius:7px; font-size:12px; background:${m.sender==="admin"?"#fee2e2":"#fff"}; border:1px solid var(--border);">
+        <strong>${m.sender==="admin"?"Admin":(activeThread.customerName||"Customer")}:</strong> ${m.text}
+      </div>
+    `).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function selectAdminThread(id) {
+    state.adminSelectedThreadId = id;
+    renderAdminChatThreads();
+  }
+
+  function sendAdminReply() {
+    const input = document.getElementById("adminReplyInput");
+    const text = input.value.trim();
+    if (!text || !state.adminSelectedThreadId) return;
+    const th = state.csThreads[state.adminSelectedThreadId];
+    if (!th) return;
+    th.messages = th.messages || [];
+    th.messages.push({ sender: "admin", text, time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) });
+    input.value = "";
+    saveState();
+    renderAdminChatThreads();
   }
 
   function exportData() {
-    const data = JSON.stringify({ config: state.config, products: state.products }, null, 2);
-    const area = document.getElementById("backupJsonArea");
-    area.value = data;
-    area.select();
-    navigator.clipboard?.writeText(data);
-    showToast("Data JSON disalin ke clipboard");
+    const payload = JSON.stringify({ config: state.config, products: state.products, orders: state.orders }, null, 2);
+    document.getElementById("backupJsonArea").value = payload;
+    navigator.clipboard?.writeText(payload);
+    showToast("JSON backup disalin");
   }
 
   function importData() {
     try {
       const raw = document.getElementById("backupJsonArea").value.trim();
-      if (!raw) return showToast("Tempel JSON terlebih dahulu");
       const parsed = JSON.parse(raw);
       if (parsed.config) state.config = { ...DEFAULT_CONFIG, ...parsed.config };
       if (Array.isArray(parsed.products)) state.products = parsed.products;
+      if (Array.isArray(parsed.orders)) state.orders = parsed.orders;
       saveState();
       applyTheme();
       renderAdminDashboard();
@@ -1019,17 +1294,19 @@
   }
 
   function resetAllDefault() {
-    if (!confirm("Yakin ingin mereset semua pengaturan dan produk ke bawaan awal?")) return;
+    if (!confirm("Reset semua data ke pengaturan awal?")) return;
     localStorage.removeItem("dk_config");
     localStorage.removeItem("dk_products");
+    localStorage.removeItem("dk_orders");
+    localStorage.removeItem("dk_cs_threads");
     loadState();
+    saveState();
     applyTheme();
     renderAdminDashboard();
-    showToast("Berhasil direset ke awal");
+    showToast("Data direset");
   }
 
   loadState();
-  setProductPreview("");
   applyTheme();
 </script>
 </body>
